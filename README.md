@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="#english-guide"><img src="https://img.shields.io/badge/English-A8D5E5?style=for-the-badge" alt="English"></a>
-  <a href="#persian-guide"><img src="https://img.shields.io/badge/%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-A8D5E5?style=for-the-badge" alt="فارسی"></a>
+  <a href="#persian-guide"><img src="assets/persian-badge.svg" alt="فارسی"></a>
   <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases"><img src="https://img.shields.io/badge/Releases-A8D5E5?style=for-the-badge" alt="Releases"></a>
   <a href="#support"><img src="https://img.shields.io/badge/Support-A8D5E5?style=for-the-badge" alt="Support"></a>
 </p>
