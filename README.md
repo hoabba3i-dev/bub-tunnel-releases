@@ -45,7 +45,7 @@ The Rust edition is a substantial rewrite of the BUB core and management experie
 | Reverse (15) | TCP Raw · TCP Mux · TLS Mux · UDP Simple | TCP Shadow · WSS Mux · UDP +KCP · TCP Core · ICMP Echo · HyperTun · Nexus · Mix Core · Edge X · IP Spoof · DNS Flex |
 | Direct (4) | TCP Mux | TCP Core · WSS Mux · UDP +KCP |
 
-HyperTun was formerly called BUBTun; Mix Core was formerly called BUBMIX. WS Mux and QUIC are not offered for new tunnels in the Rust creation catalog. A valid license is required for PRO production transports. Feature availability depends on the selected direction, configuration and system capabilities.
+A valid license is required for PRO production transports. Feature availability depends on the selected direction, configuration and system capabilities.
 
 <a id="control-center"></a>
 ## Control Center
@@ -62,13 +62,9 @@ The management plane is separate from the transport runtime. Operational prerequ
 <a id="installation"></a>
 ## Installation and updates
 
-**Current public installer (Go legacy):** the following command is unchanged until the Rust release is published. Review the installer before running it.
+**Rust installation:** the official installation command will be enabled here when the signed Rust release and installer are published. The current public installer has not yet been switched to Rust. See the [installation guide](docs/en/installation.md).
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/main/install.sh | bash
-```
-
-Open the Manager after installation with `bub`.
+Open the Manager after a successful Rust installation with `bub`.
 
 **Rust 1.0.0:** the signed candidate is built for Linux AMD64 (x86-64) and ARM64 (AArch64). The current candidate requires glibc 2.39 or newer. Check the system using `getconf GNU_LIBC_VERSION` before installation. Architecture support alone does not establish compatibility with every Linux distribution.
 
@@ -76,20 +72,26 @@ Rust updates will use the dedicated Rust release channel. Existing Go installati
 
 ## Documentation
 
-The following existing guides describe the **legacy Go edition**. They remain available for existing installations; some transport names, menus and workflows differ from Rust.
+[English documentation index](docs/en/README.md) · [فهرست راهنماهای فارسی](docs/fa/README.md)
+
+All guides below describe **Rust 1.0.0**. Check the release status before installation.
 
 | Topic | English | فارسی |
 | --- | --- | --- |
-| Installation | [Guide](docs/en/installation.md) | [راهنما](docs/fa/installation.md) |
-| Control Center | [Guide](docs/en/control-center.md) | [راهنما](docs/fa/control-center.md) |
-| Reverse | [Guide](docs/en/reverse.md) | [راهنما](docs/fa/reverse.md) |
-| Direct | [Guide](docs/en/direct.md) | [راهنما](docs/fa/direct.md) |
-| WSS Mux | [Guide](docs/en/wssmux.md) | [راهنما](docs/fa/wssmux.md) |
-| BUBMIX | [Guide](docs/en/bubmix.md) | [راهنما](docs/fa/bubmix.md) |
-| Nexus | [Guide](docs/en/nexus.md) | [راهنما](docs/fa/nexus.md) |
-| BUBTun | [Guide](docs/en/bubtun.md) | [راهنما](docs/fa/bubtun.md) |
-| Manager | [Guide](docs/en/manager.md) | [راهنما](docs/fa/manager.md) |
-| Monitoring | [Guide](docs/en/monitoring.md) | [راهنما](docs/fa/monitoring.md) |
+| Installation & updates | [Guide](docs/en/installation.md) | [نصب و بروزرسانی](docs/fa/installation.md) |
+| Manager | [Guide](docs/en/manager.md) | [مدیریت با Manager](docs/fa/manager.md) |
+| Reverse mode | [Guide](docs/en/reverse.md) | [حالت Reverse](docs/fa/reverse.md) |
+| Direct mode | [Guide](docs/en/direct.md) | [حالت Direct](docs/fa/direct.md) |
+| WSS Mux | [Guide](docs/en/wssmux.md) | [راهنمای WSS Mux](docs/fa/wssmux.md) |
+| Mix Core | [Guide](docs/en/mix-core.md) | [راهنمای Mix Core](docs/fa/mix-core.md) |
+| HyperTun | [Guide](docs/en/hypertun.md) | [راهنمای HyperTun](docs/fa/hypertun.md) |
+| Nexus | [Guide](docs/en/nexus.md) | [راهنمای Nexus](docs/fa/nexus.md) |
+| Edge X | [Guide](docs/en/edgex.md) | [راهنمای Edge X](docs/fa/edgex.md) |
+| IP Spoof | [Guide](docs/en/ip-spoof.md) | [راهنمای IP Spoof](docs/fa/ip-spoof.md) |
+| DNS Flex | [Guide](docs/en/dns-flex.md) | [راهنمای DNS Flex](docs/fa/dns-flex.md) |
+| AI Core & Smart Transport Finder | [Guide](docs/en/ai-core.md) | [راهنمای AI Core و Smart Transport Finder](docs/fa/ai-core.md) |
+| Control Center | [Guide](docs/en/control-center.md) | [راهنمای Control Center](docs/fa/control-center.md) |
+| Advanced monitoring | [Guide](docs/en/monitoring.md) | [مانیتورینگ پیشرفته](docs/fa/monitoring.md) |
 
 ## Signed Rust release packages
 
@@ -140,7 +142,7 @@ Use only official signed releases. The project source, private signing keys, Lic
 | Reverse (۱۵ گزینه) | TCP Raw، TCP Mux، TLS Mux، UDP Simple | TCP Shadow، WSS Mux، UDP +KCP، TCP Core، ICMP Echo، HyperTun، Nexus، Mix Core، Edge X، IP Spoof، DNS Flex |
 | Direct (۴ گزینه) | TCP Mux | TCP Core، WSS Mux، UDP +KCP |
 
-HyperTun نام جدید BUBTun و Mix Core نام جدید BUBMIX است. WS Mux و QUIC در فهرست ساخت تونل جدید نسخه Rust ارائه نمی‌شوند. استفاده عملیاتی از ترنسپورت‌های PRO نیازمند لایسنس معتبر است.
+استفاده عملیاتی از ترنسپورت‌های PRO نیازمند لایسنس معتبر است.
 
 <a id="fa-control-center"></a>
 ## کنترل سنتر
@@ -150,19 +152,15 @@ HyperTun نام جدید BUBTun و Mix Core نام جدید BUBMIX است. WS Mu
 <a id="fa-installation"></a>
 ## نصب و بروزرسانی
 
-**دستور نصب عمومی فعلی همچنان مربوط به نسخه Go است.** پس از انتشار رسمی Rust، نصاب عمومی به کانال جدید منتقل خواهد شد.
+**نصب نسخه Rust:** پس از انتشار رسمی و فعال‌سازی نصاب Rust، دستور نصب رسمی در این بخش قرار می‌گیرد. نصاب عمومی فعلی هنوز به Rust منتقل نشده است. [راهنمای نصب نسخه Rust](docs/fa/installation.md) را ببینید.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/main/install.sh | bash
-```
-
-برای ورود به Manager از دستور `bub` استفاده کنید.
+پس از نصب موفق Rust، برای ورود به Manager از دستور `bub` استفاده کنید.
 
 کاندید فعلی Rust برای Linux AMD64 و ARM64 ساخته شده و حداقل به glibc 2.39 نیاز دارد. قبل از نصب با دستور `getconf GNU_LIBC_VERSION` نسخه کتابخانه سیستم را بررسی کنید.
 
 کانال آپدیت Rust از نسخه Go مستقل است. انتقال از Go به Rust را طبق راهنمای رسمی مهاجرت انجام دهید؛ قبل از تغییر نسخه از تنظیمات و اطلاعات لایسنس خود نسخه پشتیبان تهیه کنید.
 
-راهنماهای فارسی و انگلیسی نسخه قدیمی در [جدول مستندات](#documentation) در دسترس هستند. بعضی از نام‌ها و مراحل آن‌ها در Rust تغییر کرده‌اند.
+[فهرست راهنماهای جدید فارسی](docs/fa/README.md) و [راهنماهای انگلیسی](docs/en/README.md) برای Rust 1.0.0 بازنویسی شده‌اند.
 
 ## فایل‌های انتشار Rust
 

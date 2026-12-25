@@ -1,28 +1,29 @@
-# 🚀 Installation
+# Installation & updates
 
-[← Back to BUB TUNNEL](../../README.md)
+[BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/installation.md)
 
-Install the latest stable BUB Tunnel release with the official installer:
+> Rust 1.0.0 documentation · public release pending
+
+## Release status and requirements
+
+Rust 1.0.0 is a signed release candidate, not yet a published stable release. The existing public installer still serves the previous Go edition. Do not use it to install Rust until the public release and installer switch are announced.
+
+- Linux AMD64 or ARM64.
+- glibc 2.39 or newer for the current candidate.
+- Administrative privileges for installing and managing system services.
+- Access to the official release repository.
+
+Check your system before installing:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/main/install.sh | bash
+uname -m
+getconf GNU_LIBC_VERSION
 ```
 
-After installation, start the manager with:
+## After the Rust release is published
 
-```bash
-bub
-```
+Use the official installation instructions on the [repository home page](../../README.md#installation). The installer selects the architecture and verifies the signed release. Open the Manager using `bub` after a successful installation.
 
-Supported public production packages:
+## Updates and migration
 
-- Linux AMD64
-- Linux ARM64
-
-## First Setup
-
-Run `bub`, choose the tunnel direction, then complete the transport-specific configuration.
-
-<p align="center"><img src="https://github.com/user-attachments/assets/fd783572-071a-450d-afd7-41fe77ceb5fc" alt="BUB Tunnel main menu" width="680"></p>
-
-<p align="center"><img src="https://github.com/user-attachments/assets/f3110430-7111-4e06-b956-0c39f928dfb5" alt="BUB Tunnel mode selection" width="620"></p>
+The Rust Manager uses its own release channel. Do not treat an existing Go installation as a normal Rust update. Preserve a verified backup and follow the migration instructions published for the target release. Never install a package from an unofficial mirror that cannot pass the required integrity checks.

@@ -1,20 +1,19 @@
-# ➡️ Direct Setup
+# Direct mode
 
-[← Back to BUB TUNNEL](../../README.md)
+[BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/direct.md)
 
-For Direct tunnels, configure the **Foreign Client first**, then the **Iran Server**.
+> Rust 1.0.0 documentation · public release pending
 
-```text
-1. Foreign → Setup Client → Direct
-2. Iran    → Setup Server → Direct
-```
+## Supported catalog
 
-## Foreign Client
+| FREE | PRO |
+| --- | --- |
+| TCP Mux | TCP Core |
+| | WSS Mux |
+| | UDP +KCP |
 
-Run `bub`, choose `Setup Client → Direct`, select the required transport, and complete Client configuration.
+## Configuration overview
 
-If asked to enable 4-link multipath striping, press Enter or choose `Y` for four bonded links, or `n` for a single link.
+Select Direct during creation and complete the matching Client and Server configuration. The required connection settings are shown for the selected transport. Where offered, choose a supported single-link or four-link configuration and an appropriate performance profile.
 
-## Iran Server
-
-Run `bub`, choose `Setup Server → Direct`, and use the corresponding tunnel port, token, and compatible transport settings.
+Verify configuration compatibility and endpoint status. PRO production options require a valid license. Direct has a separate catalog; the full Reverse list is not available in Direct.

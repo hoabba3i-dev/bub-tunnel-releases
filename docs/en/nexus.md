@@ -1,9 +1,9 @@
-# ⚡ NEXUS
+# Nexus
 
-[← Back to BUB TUNNEL](../../README.md)
+[BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/nexus.md)
 
-NEXUS is BUB's resilient multipath transport technology.
+> Rust 1.0.0 documentation · public release pending
 
-It is designed for environments where multiple links, connection recovery, and improved tunnel resilience are useful.
+Nexus is a PRO Reverse transport with adaptive multipath and connection recovery features.
 
-> Internal link scheduling, recovery algorithms, session mechanics, health logic, and protocol implementation are intentionally not documented publicly.
+Review the supported link and TLS settings during creation. Check the matching settings, certificate requirements where applicable, endpoint state and connection quality. Choose the supported performance profile appropriate to your workload. Multipath behavior and recovery depend on the configured links and real network conditions.

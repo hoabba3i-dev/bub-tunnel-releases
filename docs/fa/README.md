@@ -1,20 +1,20 @@
-# 🇮🇷 راهنمای فارسی BUB TUNNEL
+# مستندات نسخه Rust باب تانل
 
-[← بازگشت به صفحه اصلی](../../README.md)
+[صفحه اصلی پروژه](../../README.md) · [English](../en/README.md)
 
-این صفحه ورودی مستقل راهنمای فارسی BUB Tunnel است.
+راهنماهای جدید Rust 1.0.0. انتشار عمومی هنوز انجام نشده است؛ قبل از نصب وضعیت انتشار را بررسی کنید.
 
-## راهنماها
-
-- [🧭 کنترل سنتر](control-center.md)
-- [🚀 نصب](installation.md)
-- [↩️ راه‌اندازی Reverse](reverse.md)
-- [➡️ راه‌اندازی Direct](direct.md)
-- [🌐 راهنمای WSSMux](wssmux.md)
-- [🔀 BUBMIX](bubmix.md)
-- [⚡ NEXUS](nexus.md)
-- [🧩 BUBTun](bubtun.md)
-- [🛠️ مدیریت](manager.md)
-- [📊 مانیتورینگ](monitoring.md)
-
-هر راهنما در صفحه مستقل خودش باز می‌شود و محتوای همان موضوع از ابتدای صفحه نمایش داده می‌شود.
+- [نصب و بروزرسانی](installation.md)
+- [مدیریت با Manager](manager.md)
+- [حالت Reverse](reverse.md)
+- [حالت Direct](direct.md)
+- [راهنمای WSS Mux](wssmux.md)
+- [راهنمای Mix Core](mix-core.md)
+- [راهنمای HyperTun](hypertun.md)
+- [راهنمای Nexus](nexus.md)
+- [راهنمای Edge X](edgex.md)
+- [راهنمای IP Spoof](ip-spoof.md)
+- [راهنمای DNS Flex](dns-flex.md)
+- [راهنمای AI Core و Smart Transport Finder](ai-core.md)
+- [راهنمای Control Center](control-center.md)
+- [مانیتورینگ پیشرفته](monitoring.md)

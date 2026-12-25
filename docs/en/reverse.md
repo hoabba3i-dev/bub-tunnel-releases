@@ -1,29 +1,27 @@
-# ↩️ Reverse Setup
+# Reverse mode
 
-[← Back to BUB TUNNEL](../../README.md)
+[BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/reverse.md)
 
-Typical direction:
+> Rust 1.0.0 documentation · public release pending
 
-```text
-Foreign / Client
-       │
-       ▼
-    Reverse
-       │
-       ▼
- Iran / Server
-```
+## Supported catalog
 
-## Setup
+| FREE | PRO |
+| --- | --- |
+| TCP Raw | TCP Shadow |
+| TCP Mux | WSS Mux |
+| TLS Mux | UDP +KCP |
+| UDP Simple | TCP Core |
+| | ICMP Echo |
+| | HyperTun |
+| | Nexus |
+| | Mix Core |
+| | Edge X |
+| | IP Spoof |
+| | DNS Flex |
 
-1. Run `bub` on Iran.
-2. Choose `Setup Server`.
-3. Select `Reverse`.
-4. Select the transport and complete Server configuration.
-5. Run `bub` on Foreign.
-6. Choose `Setup Client`.
-7. Select `Reverse`.
-8. Enter matching tunnel parameters, token and transport settings.
-9. Start the tunnel and verify Status.
+## Configuration overview
 
-Transport-specific settings must match where required. BUBMIX is available for Reverse tunnels when multiple transport options are required.
+Create the Reverse endpoints using the Manager or Control Center. Select the corresponding Server and Client roles, compatible transport settings and an available service port. Use the supported transport-specific fields and provide valid credentials. A PRO production transport requires a valid license.
+
+Review both endpoint states and logs after creation. Only test and administer networks and systems you are authorized to use.

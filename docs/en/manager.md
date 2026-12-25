@@ -1,19 +1,23 @@
-# 🛠️ Manager and Tunnel Administration
+# Manager
 
-[← Back to BUB TUNNEL](../../README.md)
+[BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/manager.md)
 
-The BUB Manager provides the main tunnel administration interface.
+> Rust 1.0.0 documentation · public release pending
 
-Typical actions include:
+## Overview
 
-- Edit
-- Start
-- Stop
-- Restart
-- Live Log
-- Delete
-- Scheduled Restart
+Run `bub` to open the Manager after installing Rust. The Manager is the local interface for creating and administering tunnel services.
 
-Common configuration areas include Connection, Transport, transport-specific settings, and advanced tunnel configuration.
+- Setup Server and Setup Client: choose Reverse or Direct and a supported transport.
+- Manage: inspect configuration, service status, logs and available actions.
+- AI Core: diagnostic and comparison workflows.
+- Control Center: centralized management features.
+- Update and Uninstall: release maintenance and installation lifecycle.
 
-<p align="center"><img src="https://github.com/user-attachments/assets/cd735f4b-e975-4fb4-b513-f5ee636c178e" alt="BUB Tunnel configuration menu" width="620"></p>
+## Performance profiles
+
+The current creation profiles are **Low Latency (Recommended)**, Turbo, Stable and Custom. The selected transport determines which settings are applicable. Custom exposes applicable options; a profile name by itself does not guarantee speed or latency.
+
+## Everyday administration
+
+Check both endpoints when diagnosing a logical tunnel. Use service actions and scheduled restarts when appropriate. Back up the configuration before major changes and confirm the saved state after edits. Feature availability depends on the selected transport and license.

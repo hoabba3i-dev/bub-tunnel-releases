@@ -1,23 +1,22 @@
-# 📊 Live Monitoring
+# Advanced monitoring
 
-[← Back to BUB TUNNEL](../../README.md)
+[BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/monitoring.md)
 
-Live Monitoring can report operational information such as:
+> Rust 1.0.0 documentation · public release pending
 
-- Uptime
-- Active connections
-- Download and upload traffic
-- Current and peak speed
-- CPU and memory usage
-- Reconnect counter
-- Peer ping
-- Jitter
-- Packet loss
-- External connectivity checks
-- Tunnel health
+## Endpoint visibility
 
-<p align="center"><img src="https://github.com/user-attachments/assets/9eead10b-7776-4bc6-8282-a0e45815fa39" alt="BUB Tunnel live monitoring" width="620"></p>
+Review the reported metrics for each endpoint separately:
 
-## Traffic Limit
+- Current and historical traffic and speed.
+- Connection quality, including available ping, jitter and packet loss.
+- Service health, uptime, active connections and reconnect information.
+- CPU, memory and other available resource information.
+- Traffic accounting, where enabled.
+- Live logs and supported diagnostic results.
 
-Traffic limits can provide quota, usage, remaining traffic, percentage and automatic stop behavior.
+## Interpreting charts
+
+Check the time range, units, sample freshness and endpoint label. Missing samples should not be read as zero traffic or confirmed disconnection. A local status or diagnostic measurement is not the same as an end-to-end application availability check.
+
+See [Control Center](control-center.md) and [AI Core](ai-core.md).
