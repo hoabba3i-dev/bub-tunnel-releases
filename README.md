@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/bub-banner.webp" alt="BUB Tunnel — Welcome to BUB Tunnel" width="100%">
+</p>
+
 # BUB TUNNEL
 
 <p align="center">
@@ -5,10 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="#english-guide">English</a> ·
-  <a href="#persian-guide">فارسی</a> ·
-  <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases">Releases</a> ·
-  <a href="#support">Support</a>
+  <a href="#english-guide"><img src="https://img.shields.io/badge/English-A8D5E5?style=for-the-badge" alt="English"></a>
+  <a href="#persian-guide"><img src="https://img.shields.io/badge/%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-A8D5E5?style=for-the-badge" alt="فارسی"></a>
+  <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases"><img src="https://img.shields.io/badge/Releases-A8D5E5?style=for-the-badge" alt="Releases"></a>
+  <a href="#support"><img src="https://img.shields.io/badge/Support-A8D5E5?style=for-the-badge" alt="Support"></a>
 </p>
 
 BUB Tunnel is a Linux network tunneling and management platform with Reverse and Direct modes, multiple transport options, resilient connectivity, and centralized administration.
