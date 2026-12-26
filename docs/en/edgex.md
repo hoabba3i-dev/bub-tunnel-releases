@@ -2,7 +2,7 @@
 
 [BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/edgex.md)
 
-> Rust 1.0.0 documentation · public release pending
+> Rust 1.0.0 documentation · current stable release
 
 Edge X is a PRO Reverse transport designed around multiple carriers. The current creation model uses a four-link configuration.
 

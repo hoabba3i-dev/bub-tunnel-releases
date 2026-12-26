@@ -2,7 +2,7 @@
 
 [باب تانل](../../README.md) · [فهرست راهنماها](README.md) · [English](../en/control-center.md)
 
-> مستندات Rust 1.0.0 · در انتظار انتشار عمومی
+> مستندات Rust 1.0.0 · نسخه پایدار عمومی
 
 Control Center امکان مدیریت متمرکز نودهای ثبت‌شده BUB را از طریق Web Panel و Telegram Bot فراهم می‌کند.
 

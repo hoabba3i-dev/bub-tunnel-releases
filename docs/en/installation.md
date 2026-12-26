@@ -2,28 +2,33 @@
 
 [BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/installation.md)
 
-> Rust 1.0.0 documentation · public release pending
+> Rust 1.0.0 documentation · current stable release
 
-## Release status and requirements
+## Requirements
 
-Rust 1.0.0 is a signed release candidate, not yet a published stable release. The existing public installer still serves the previous Go edition. Do not use it to install Rust until the public release and installer switch are announced.
+- Linux AMD64 or ARM64, glibc 2.28 or newer.
+- Debian/Ubuntu-style package management and administrative privileges.
+- Access to GitHub and the system package repositories; curl must be available to run the bootstrap command.
 
-- Linux AMD64 or ARM64.
-- glibc 2.39 or newer for the current candidate.
-- Administrative privileges for installing and managing system services.
-- Access to the official release repository.
+Installations were tested on Ubuntu 20.04 (AMD64 and QEMU ARM64) and Ubuntu 26.04 (AMD64). Startup on glibc 2.28 was verified for both architectures; this is not a full installation test for every distribution.
 
-Check your system before installing:
+## Install, reinstall or update
+
+Run as root:
 
 ```bash
-uname -m
-getconf GNU_LIBC_VERSION
+curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/main/install.sh | bash
 ```
 
-## After the Rust release is published
+The official main-branch installer selects the architecture, installs prerequisites, verifies signed release metadata and the archive, and invokes the authenticated Rust installation transaction. No separate Rust toolchain is required. After success it opens the Manager in an interactive terminal; otherwise run `bub` later.
 
-Use the official installation instructions on the [repository home page](../../README.md#installation). The installer selects the architecture and verifies the signed release. Open the Manager using `bub` after a successful installation.
+Run the same command for a recognized, authenticated Rust installation to install the latest Rust release. Same-version reinstall was tested; updates between two different public Rust versions have not yet been tested. Back up important settings before maintenance; service restarts can occur.
 
-## Updates and migration
+## Migration and recovery
 
-The Rust Manager uses its own release channel. Do not treat an existing Go installation as a normal Rust update. Preserve a verified backup and follow the migration instructions published for the target release. Never install a package from an unofficial mirror that cannot pass the required integrity checks.
+- The installer can back up recognized inactive remnants of an incomplete installation automatically. It does not remove arbitrary configurations or overwrite a running legacy product.
+- Back up active tunnels, configuration and license information before moving from Go or manually deployed development builds. Use the supported Manager Uninstall or migration procedure before installing the public Rust generation; do not fabricate version metadata or bypass integrity checks.
+- Use the Manager's Uninstall action when removal is intended.
+- If installation stops, read the reported log path. Logs may be written to a private fallback directory if the standard log path is unsafe. Share only relevant errors with support; never share signing keys or credentials.
+
+The [stable release](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.0) contains signed archives. Prefer the current main-branch installer over the original install.sh snapshot attached to the release.

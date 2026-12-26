@@ -2,7 +2,7 @@
 
 [BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/ai-core.md)
 
-> Rust 1.0.0 documentation · public release pending
+> Rust 1.0.0 documentation · current stable release
 
 ## Diagnostic workflows
 

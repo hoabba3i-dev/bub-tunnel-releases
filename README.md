@@ -1,80 +1,93 @@
 <p align="center">
-  <img src="assets/bub-banner.webp" alt="BUB Tunnel — Welcome to BUB Tunnel" width="100%">
+  <img src="assets/bub-banner.webp" alt="BUB Tunnel — Rust Edition" width="100%">
 </p>
 
-# BUB TUNNEL
-
+<h1 align="center">BUB TUNNEL</h1>
+<p align="center"><strong>Rust Core · Smart Diagnostics · Unified Management</strong></p>
 <p align="center">
-  <strong>Rust Core · Smart Diagnostics · Unified Management</strong>
+  <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0%20Stable-20885A?style=for-the-badge" alt="Rust v1.0.0 Stable"></a>
+  <img src="https://img.shields.io/badge/Linux-AMD64%20%7C%20ARM64-34495E?style=for-the-badge" alt="Linux AMD64 and ARM64">
+  <img src="https://img.shields.io/badge/GLIBC-2.28%2B-34495E?style=for-the-badge" alt="glibc 2.28 or newer">
 </p>
-
 <p align="center">
-  <a href="#english-guide"><img src="https://img.shields.io/badge/English-A8D5E5?style=for-the-badge" alt="English"></a>
-  <a href="#persian-guide"><img src="assets/persian-badge.svg" alt="فارسی"></a>
-  <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases"><img src="https://img.shields.io/badge/Releases-A8D5E5?style=for-the-badge" alt="Releases"></a>
-  <a href="#support"><img src="https://img.shields.io/badge/Support-A8D5E5?style=for-the-badge" alt="Support"></a>
+  <a href="#english-guide">English</a> · <a href="#persian-guide">فارسی</a> · <a href="#installation">Install</a> · <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.0">Releases</a> · <a href="#documentation">Documentation</a> · <a href="#support">Support</a>
 </p>
 
-BUB Tunnel is a Linux network tunneling and management platform with Reverse and Direct modes, multiple transport options, resilient connectivity, and centralized administration.
+BUB Tunnel is a Linux network tunneling and management platform with Reverse and Direct modes, a unified transport catalog, smart diagnostics, resilience features and centralized administration. Version 1.0.0 introduces the rebuilt Rust core.
+
+<a id="english-guide"></a>
+<a id="installation"></a>
+
+## Install or update
+
+Run as root on a supported Debian/Ubuntu-based Linux server:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/main/install.sh | bash
+```
+
+The installer selects AMD64 or ARM64, installs prerequisites, downloads the current stable Rust release, and verifies its signed metadata and binary integrity.
+
+- Fresh installation and supported recovery of incomplete installations, with protected data preserved.
+- The same command updates a recognized, authenticated Rust installation. Same-version reinstall is supported; downgrades are rejected.
+- After installation, the Manager opens in an interactive terminal. Run `bub` to return to the Manager.
+- Go and manually deployed development builds are not automatically treated as official Rust installations. Back up your settings and follow the supported uninstall or migration path first.
+
+[Installation and update guide](docs/en/installation.md)
 
 ## Release channels
 
 | Edition | Release | Status |
 | --- | --- | --- |
-| Rust | `rust-v1.0.0` | Signed release candidate; public release pending |
-| Go (legacy) | [v0.91.0](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/v0.91.0) | Current public stable release |
+| Rust | [v1.0.0](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.0) | Current stable release |
+| Go | [v0.91.0](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/v0.91.0) | Legacy release |
 
-The Rust edition is a substantial rewrite of the BUB core and management experience. Rust and Go use separate release tags and update channels. The current public installer still installs the legacy Go edition until the Rust release and installer are officially switched over.
+The Rust and Go update channels are separate. The public main-branch installer now installs Rust.
 
-<a id="english-guide"></a>
 ## What's new in BUB Rust
 
-- **Rust Core:** rebuilt transport and management runtime, with a unified configuration and transport catalog.
-- **Smart Transport Finder & AI Core:** authorized, isolated diagnostic measurements, transport comparisons, historical evidence, adaptive learning and evidence-based recommendations. Incomplete results are reported with their limitations; results from different diagnostic scopes are not treated as equivalent.
-- **Unified Manager:** Reverse and Direct setup, transport-specific options, performance profiles, service actions, scheduling, logs and updates.
-- **Control Center:** Web Panel and Telegram Bot for multi-node administration, logical tunnels, endpoint operations and health visibility.
-- **Advanced monitoring:** endpoint traffic and speed charts, connection quality, resource usage and traffic accounting where enabled.
-- **Resilience:** Nexus multipath, HyperTun, Mix Core carrier management and failover, and supported recovery mechanisms.
-- **Operational recovery:** encrypted backup and restore, restore points, controller migration and fleet replacement workflows.
-- **Release integrity:** signed binary archives, per-binary integrity verification and authenticated updates.
+| Component | Capabilities |
+| --- | --- |
+| Rust Core | Rebuilt transport and management runtime, unified configuration and transport catalog |
+| Manager | Reverse and Direct setup, performance profiles, service actions, scheduling, logs and updates |
+| AI Core & Smart Transport Finder | Controlled diagnostics, transport comparison, historical evidence, adaptive learning and recommendations |
+| Control Center | Multi-node administration, logical tunnels, endpoint operations, Web Panel and Telegram Bot |
+| Advanced Monitoring | Traffic and speed charts, connection quality, resource usage and traffic accounting where enabled |
+| Resilience | Nexus multipath, HyperTun, Mix Core carrier management and supported failover/recovery mechanisms |
+| Backup & Recovery | Encrypted backups, restore points, controller migration and fleet replacement workflows |
+| Release integrity | Signed archives, per-binary integrity verification and authenticated updates |
 
-## Rust transport catalog
+Diagnostic recommendations depend on the measurements and their confidence; incomplete or differently scoped results are not treated as equivalent.
+
+## Transport catalog
 
 | Direction | FREE | PRO |
 | --- | --- | --- |
 | Reverse (15) | TCP Raw · TCP Mux · TLS Mux · UDP Simple | TCP Shadow · WSS Mux · UDP +KCP · TCP Core · ICMP Echo · HyperTun · Nexus · Mix Core · Edge X · IP Spoof · DNS Flex |
 | Direct (4) | TCP Mux | TCP Core · WSS Mux · UDP +KCP |
 
-A valid license is required for PRO production transports. Feature availability depends on the selected direction, configuration and system capabilities.
+PRO production transports require a valid license. Options depend on direction, configuration and system capabilities.
 
 <a id="control-center"></a>
 ## Control Center
 
-Manage registered nodes from a central Web Panel or Telegram Bot.
+Manage registered nodes and logical tunnels from a central Web Panel or Telegram Bot. Inspect endpoint health, traffic, logs and supported diagnostics; perform supported service actions, transport changes, scheduled operations, backup/restore and Mix Core live carrier management. The management plane is separate from the transport runtime.
 
-- Create and manage logical tunnels and their two endpoints.
-- View endpoint health, traffic, live logs and available diagnostic measurements.
-- Perform supported service actions, transport changes, scheduled operations and backup/restore.
-- Use Mix Core live carrier status on supported configurations.
+## Compatibility
 
-The management plane is separate from the transport runtime. Operational prerequisites and network permissions remain necessary.
+| Item | Requirement or verification |
+| --- | --- |
+| CPU | Linux AMD64 (x86-64) or ARM64 (AArch64) |
+| ABI | glibc 2.28 or newer |
+| Installation | Debian/Ubuntu-style package management, root access, curl, access to GitHub and package repositories |
+| Tested installation | Ubuntu 20.04 on AMD64 and emulated ARM64; Ubuntu 26.04 on AMD64 |
+| Minimum ABI startup | Four executables on glibc 2.28 for each architecture; ARM64 via QEMU |
 
-<a id="installation"></a>
-## Installation and updates
-
-**Rust installation:** the official installation command will be enabled here when the signed Rust release and installer are published. The current public installer has not yet been switched to Rust. See the [installation guide](docs/en/installation.md).
-
-Open the Manager after a successful Rust installation with `bub`.
-
-**Rust 1.0.0:** the signed candidate is built for Linux AMD64 (x86-64) and ARM64 (AArch64). The current candidate requires glibc 2.39 or newer. Check the system using `getconf GNU_LIBC_VERSION` before installation. Architecture support alone does not establish compatibility with every Linux distribution.
-
-Rust updates will use the dedicated Rust release channel. Existing Go installations must not be treated as ordinary Rust updates; follow the published migration guidance when available. Preserve configuration and licensing backups before upgrades.
+No manual Rust toolchain installation or glibc upgrade is required on a supported system. Compatibility with every distribution is not implied by the glibc ABI alone. A full update between two different public Rust versions and native ARM64 hardware acceptance have not yet been tested.
 
 ## Documentation
 
 [English documentation index](docs/en/README.md) · [فهرست راهنماهای فارسی](docs/fa/README.md)
-
-All guides below describe **Rust 1.0.0**. Check the release status before installation.
 
 | Topic | English | فارسی |
 | --- | --- | --- |
@@ -93,49 +106,57 @@ All guides below describe **Rust 1.0.0**. Check the release status before instal
 | Control Center | [Guide](docs/en/control-center.md) | [راهنمای Control Center](docs/fa/control-center.md) |
 | Advanced monitoring | [Guide](docs/en/monitoring.md) | [مانیتورینگ پیشرفته](docs/fa/monitoring.md) |
 
-## Signed Rust release packages
+## Downloads & release integrity
 
-The planned public release contains exactly two architecture-specific archives:
+| Architecture | Signed binary archive |
+| --- | --- |
+| AMD64 | [bub-rust-v1.0.0-linux-amd64.tar.gz](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/download/rust-v1.0.0/bub-rust-v1.0.0-linux-amd64.tar.gz) |
+| ARM64 | [bub-rust-v1.0.0-linux-arm64.tar.gz](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/download/rust-v1.0.0/bub-rust-v1.0.0-linux-arm64.tar.gz) |
 
-- `bub-rust-v1.0.0-linux-amd64.tar.gz`
-- `bub-rust-v1.0.0-linux-arm64.tar.gz`
+Each archive contains `bub`, `bub-server`, `bub-client`, `bub-control-center` and the signed `integrity.manifest`. ReleaseAuth metadata in the [release notes](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.0) authenticates the archive hashes.
 
-Each Rust archive contains four executables and one signed integrity manifest:
-
-```text
-bub
-bub-server
-bub-client
-bub-control-center
-integrity.manifest
-```
-
-Use only official signed releases. The project source, private signing keys, License Bot source, credentials and private configurations are not distributed in public release assets. Historical Go packages retain their original format.
+Use the current **main-branch installer** above rather than the historical installer snapshot attached to the release. The product source, signing private keys, License Bot source, credentials and private configurations are not included in the distributed binary archives.
 
 ---
 
 <a id="persian-guide"></a>
+
 # راهنمای فارسی BUB TUNNEL
 
-باب تانل یک پلتفرم ساخت و مدیریت تونل شبکه در لینوکس است. نسخه Rust بازنویسی هسته و بخش‌های مدیریتی BUB با تمرکز بر پایداری، مدیریت متمرکز، تشخیص وضعیت ارتباط و امنیت انتشار است.
+باب تانل یک پلتفرم ساخت و مدیریت تونل شبکه در لینوکس است. نسخه **Rust v1.0.0** با هسته بازنویسی‌شده، مدیریت یکپارچه، تشخیص هوشمند ارتباط، امکانات پایداری و امنیت انتشار، به‌صورت نسخه پایدار عمومی در دسترس است.
 
-| نسخه | وضعیت |
+<a id="fa-installation"></a>
+## نصب و بروزرسانی
+
+روی سرور لینوکسی سازگار با دسترسی root اجرا کنید:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/main/install.sh | bash
+```
+
+نصاب رسمی معماری سرور را تشخیص می‌دهد، پیش‌نیازها را نصب می‌کند، آخرین نسخه پایدار Rust را دریافت کرده و امضای انتشار و یکپارچگی باینری‌ها را بررسی می‌کند.
+
+- نصب جدید روی سرور خالی و بازیابی خودکار بقایای قابل بازیابی نصب ناقص همراه با حفظ اطلاعات محافظت‌شده.
+- بروزرسانی نسخه رسمی و معتبر Rust با همان دستور؛ نصب مجدد نسخه یکسان نیز پشتیبانی می‌شود.
+- ورود مستقیم به Manager پس از نصب موفق در ترمینال تعاملی؛ برای ورود مجدد دستور `bub` را بزنید.
+- برای نسخه‌های قدیمی Go یا باینری‌های توسعه‌ای که دستی نصب شده‌اند، ابتدا بکاپ بگیرید و از مسیر رسمی حذف یا مهاجرت استفاده کنید.
+
+[راهنمای کامل نصب و بروزرسانی](docs/fa/installation.md)
+
+## قابلیت‌ها
+
+| بخش | امکانات |
 | --- | --- |
-| Rust 1.0.0 | کاندید امضاشده؛ در انتظار انتشار عمومی |
-| Go 0.91.0 | آخرین نسخه پایدار عمومی فعلی |
+| Rust Core | هسته بازنویسی‌شده و کاتالوگ یکپارچه ترنسپورت‌ها |
+| Manager | ساخت Reverse و Direct، پروفایل‌های عملکرد، تنظیمات پایداری، مدیریت سرویس، لاگ و آپدیت |
+| AI Core و Smart Transport Finder | آزمایش کنترل‌شده، مقایسه ترنسپورت‌ها، تحلیل تاریخچه، یادگیری تطبیقی و پیشنهاد بر اساس شواهد |
+| Control Center | مدیریت چند نود، تونل‌های منطقی و Endpointها از پنل وب و ربات تلگرام |
+| Advanced Monitoring | ترافیک، سرعت، کیفیت ارتباط، منابع سیستم و حسابداری ترافیک در صورت فعال بودن |
+| Mix Core، HyperTun و Nexus | مدیریت Carrierها، بازیابی ارتباط و چندمسیره در حالت‌های پشتیبانی‌شده |
+| Backup & Recovery | بکاپ رمزگذاری‌شده، Restore، نقاط بازیابی، انتقال کنترل سنتر و جایگزینی نود |
+| امنیت انتشار | امضای دیجیتال، کنترل یکپارچگی باینری‌ها و آپدیت احرازشده |
 
-## قابلیت‌های نسخه Rust
-
-- **Rust Core:** هسته بازنویسی‌شده، کاتالوگ یکپارچه و تنظیمات هماهنگ ترنسپورت‌ها.
-- **AI Core و Smart Transport Finder:** آزمایش کنترل‌شده ترنسپورت‌ها، مقایسه نتایج، تحلیل تاریخچه، یادگیری تطبیقی و پیشنهاد بر اساس شواهد معتبر.
-- **Manager:** ساخت Reverse و Direct، پروفایل‌های عملکرد، تنظیمات پایداری، مدیریت سرویس‌ها، لاگ و آپدیت.
-- **Control Center:** مدیریت چند نود و تونل‌های منطقی از طریق پنل وب و ربات تلگرام.
-- **Advanced Monitoring:** نمودارهای ترافیک و سرعت، کیفیت ارتباط، منابع سیستم و حسابداری ترافیک در صورت فعال بودن.
-- **Mix Core، HyperTun و Nexus:** مدیریت Carrierها، بازیابی ارتباط و امکانات چندمسیره در حالت‌های پشتیبانی‌شده.
-- **Backup & Recovery:** بکاپ رمزگذاری‌شده، Restore، نقاط بازیابی، انتقال کنترل سنتر و جایگزینی نود.
-- **امنیت انتشار:** امضای دیجیتال، کنترل یکپارچگی باینری‌ها و آپدیت احرازشده.
-
-## ترنسپورت‌های نسخه Rust
+## ترنسپورت‌های Rust
 
 | جهت تونل | FREE | PRO |
 | --- | --- | --- |
@@ -147,24 +168,23 @@ Use only official signed releases. The project source, private signing keys, Lic
 <a id="fa-control-center"></a>
 ## کنترل سنتر
 
-از طریق Web Panel و Telegram Bot می‌توان نودهای ثبت‌شده، تونل‌ها، Endpointها، وضعیت ارتباط، ترافیک، لاگ‌ها و عملیات مدیریتی را در یک محیط متمرکز مشاهده و مدیریت کرد.
+مدیریت نودهای ثبت‌شده، تونل‌ها و Endpointها، مشاهده وضعیت ارتباط، ترافیک و لاگ‌ها و انجام عملیات پشتیبانی‌شده از طریق Web Panel و Telegram Bot.
 
-<a id="fa-installation"></a>
-## نصب و بروزرسانی
+## سازگاری و انتشار
 
-**نصب نسخه Rust:** پس از انتشار رسمی و فعال‌سازی نصاب Rust، دستور نصب رسمی در این بخش قرار می‌گیرد. نصاب عمومی فعلی هنوز به Rust منتقل نشده است. [راهنمای نصب نسخه Rust](docs/fa/installation.md) را ببینید.
+| مورد | وضعیت |
+| --- | --- |
+| نسخه پایدار فعلی | [Rust v1.0.0](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.0) |
+| معماری | AMD64 و ARM64 |
+| حداقل ABI کتابخانه سیستم | glibc 2.28 |
+| سیستم‌های آزموده‌شده برای نصب | Ubuntu 20.04 و Ubuntu 26.04 روی AMD64؛ Ubuntu 20.04 روی ARM64 با QEMU |
+| نسخه قدیمی Go | [v0.91.0](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/v0.91.0) |
 
-پس از نصب موفق Rust، برای ورود به Manager از دستور `bub` استفاده کنید.
+نیازی به نصب دستی Rust یا ارتقای glibc در سیستم سازگار نیست. سازگاری همه توزیع‌های لینوکس صرفاً با نسخه glibc تضمین نمی‌شود. آزمون بروزرسانی بین دو نسخه رسمی متفاوت Rust و سخت‌افزار واقعی ARM64 هنوز انجام نشده است.
 
-کاندید فعلی Rust برای Linux AMD64 و ARM64 ساخته شده و حداقل به glibc 2.39 نیاز دارد. قبل از نصب با دستور `getconf GNU_LIBC_VERSION` نسخه کتابخانه سیستم را بررسی کنید.
+[فهرست راهنماهای فارسی](docs/fa/README.md) · [مستندات انگلیسی](docs/en/README.md) · [فایل‌های رسمی انتشار](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.0)
 
-کانال آپدیت Rust از نسخه Go مستقل است. انتقال از Go به Rust را طبق راهنمای رسمی مهاجرت انجام دهید؛ قبل از تغییر نسخه از تنظیمات و اطلاعات لایسنس خود نسخه پشتیبان تهیه کنید.
-
-[فهرست راهنماهای جدید فارسی](docs/fa/README.md) و [راهنماهای انگلیسی](docs/en/README.md) برای Rust 1.0.0 بازنویسی شده‌اند.
-
-## فایل‌های انتشار Rust
-
-برای هر معماری یک آرشیو جداگانه شامل چهار باینری و فایل امضاشده `integrity.manifest` در نظر گرفته شده است. سورس پروژه، کلیدهای خصوصی امضا، سورس ربات لایسنس، توکن‌ها و تنظیمات خصوصی در فایل‌های انتشار عمومی قرار نمی‌گیرند.
+برای نصب از دستور رسمی شاخه main استفاده کنید؛ فایل install.sh پیوست Release نسخه اولیه نصاب است. آرشیوهای باینری امضاشده منتشر می‌شوند و سورس خصوصی، کلیدهای امضا و اطلاعات محرمانه در آنها قرار ندارند.
 
 ---
 

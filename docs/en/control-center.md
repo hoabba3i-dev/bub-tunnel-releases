@@ -2,7 +2,7 @@
 
 [BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/control-center.md)
 
-> Rust 1.0.0 documentation · public release pending
+> Rust 1.0.0 documentation · current stable release
 
 Control Center provides centralized management of registered BUB nodes through the Web Panel and Telegram Bot.
 

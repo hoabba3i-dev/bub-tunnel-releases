@@ -2,7 +2,7 @@
 
 [Repository home](../../README.md) · [فارسی](../fa/README.md)
 
-Current Rust 1.0.0 guides. The public release is pending; check the release status before installing.
+Current Rust 1.0.0 guides. Install or update using the [official installation guide](installation.md).
 
 - [Installation & updates](installation.md)
 - [Manager](manager.md)

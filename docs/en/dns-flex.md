@@ -2,7 +2,7 @@
 
 [BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/dns-flex.md)
 
-> Rust 1.0.0 documentation · public release pending
+> Rust 1.0.0 documentation · current stable release
 
 DNS Flex is a PRO Reverse transport with encrypted DNS transport and resolver failover capabilities.
 
