@@ -67,10 +67,10 @@ bub_safe_empty_directory() {
 }
 # An inactive incomplete installation may retain a Control Center and a known Manager launcher.
 # Never execute it, guess its provenance, or silently overwrite it.
-BUB_ORPHAN_APPROVED=no
-if [[ $# -eq 1 && "$1" == --recover-orphan-control-center ]]; then
-    BUB_ORPHAN_APPROVED=yes
-elif [[ $# -ne 0 ]]; then
+# Invoking the installer authorizes automatic backup of strictly classified
+# inactive residue. Existing installations and unknown paths remain protected.
+# Retain the former optional argument for compatibility; no prompt is needed.
+if [[ $# -ne 0 && ! ( $# -eq 1 && "$1" == --recover-orphan-control-center ) ]]; then
     abort_install 'Unknown installer argument.'
 fi
 bub_orphan_regular() {
@@ -110,8 +110,18 @@ bub_orphan_state_check() {
     done
     if [[ -d /run/systemd/system ]]; then
         command -v systemctl >/dev/null 2>&1 || { bub_block 'cannot inspect systemd'; return 1; }
-        units=$(systemctl list-unit-files --no-legend --no-pager 'bub*.service' 'bub*.timer' 'bub*.socket' 'bub*.path') || return 1
-        if [[ -n "$units" ]]; then bub_block 'existing BUB unit files'; return 1; fi
+        local unit
+        if ! units=$(LC_ALL=C SYSTEMD_COLORS=0 systemctl list-unit-files --no-legend --no-pager); then
+            abort_install 'Cannot inspect systemd unit files.'
+            return 1
+        fi
+        while read -r unit _; do
+            case "$unit" in
+                bub*.service|bub*.timer|bub*.socket|bub*.path)
+                    bub_block "existing BUB unit file: $unit"
+                    return 1 ;;
+            esac
+        done <<< "$units"
     fi
     /usr/bin/python3 -I - "$BIN_DIR/bub-control-center" "$BIN_DIR/bub-manager" <<'BUB_ORPHAN_INSPECT'
 import os, pathlib, stat, sys
@@ -193,17 +203,6 @@ for base in ('/etc/systemd/system','/run/systemd/system','/usr/lib/systemd/syste
                         if any(x in content for x in (b'bub-manager',b'bub-server',b'bub-client',b'bub-control-agent',b'/usr/local/bin/bub ',b'/usr/local/bin/bub\n')): raise SystemExit('Protected BUB unit reference: '+str(q))
                 except FileNotFoundError: continue
 BUB_ORPHAN_INSPECT
-}
-bub_confirm_orphan() {
-    local answer
-    if [[ "$BUB_ORPHAN_APPROVED" == yes ]]; then return 0; fi
-    if ! ( : </dev/tty ) 2>/dev/null; then
-        abort_install 'Incomplete BUB installation detected. Interactive approval required before backup; no files changed.'
-        return 1
-    fi
-    printf '\nIncomplete BUB installation found (inactive Control Center and/or known Manager launcher).\nBack up the identified files, preserve quality history, and continue installing BUB Rust? [y/N] ' >/dev/tty
-    IFS= read -r answer </dev/tty || return 1
-    case "$answer" in y|Y|yes|YES|Yes) return 0;; *) abort_install 'Recovery cancelled; existing executable preserved.'; return 1;; esac
 }
 
 bub_fresh_preflight() {
@@ -300,11 +299,10 @@ bub_prepare_residue() {
         local approved_identity before after ccbackup name
         approved_identity=$(bub_orphan_identity) || return 1
         bub_orphan_state_check || return 1
-        bub_confirm_orphan || return 1
         bub_fresh_preflight || return 1
         if bub_path_exists "$BIN_DIR/.bub-install.pending.json"; then bub_block 'installation state changed'; return 1; fi
         bub_residue_storage_check || return 1
-        [[ $(bub_orphan_identity) == "$approved_identity" ]] || { bub_block 'BUB executable state changed during approval'; return 1; }
+        [[ $(bub_orphan_identity) == "$approved_identity" ]] || { bub_block 'BUB executable state changed during preflight'; return 1; }
         bub_orphan_state_check || return 1
         [[ $(bub_orphan_identity) == "$approved_identity" ]] || { bub_block 'BUB executable state changed during recovery'; return 1; }
         ccbackup=$(mktemp -d "$BIN_DIR/.bub-installer-residue.XXXXXXXX") || return 1
@@ -344,7 +342,7 @@ bub_prepare_residue() {
         printf 'Empty BUB directory removed: %s\n' "$p"
     fi
 }
-bub_fresh_preflight
+bub_fresh_preflight >/dev/null
 
 # Bootstrap logging must never follow a hostile link or block on a FIFO.
 # Python 3 is a bootstrap prerequisite, before package installation starts.
@@ -634,7 +632,7 @@ progress_to 80
 # The Rust path repeats archive authentication and verifies the whole staged
 # generation before touching installed files. Recovery uses this same entry,
 # even when an interrupted install made the live binaries fail closed.
-bub_prepare_residue
+bub_prepare_residue >&3
 NORMALIZED_VERSION="${REPO_REF#rust-v}"
 BUB_INTEGRITY_MANIFEST_FILE="$TMP/extracted/integrity.manifest" \
 BUB_INTEGRITY_ROOT="$TMP/extracted" \
@@ -650,9 +648,6 @@ cleanup
 TMP=""
 exec 3>&-
 if [[ -t 1 ]] && ( : </dev/tty ) 2>/dev/null; then
-    printf 'Press Enter to open BUB Manager...'
-    if IFS= read -r _ </dev/tty; then
-        exec "$BIN_DIR/bub" </dev/tty
-    fi
+    exec "$BIN_DIR/bub" </dev/tty
 fi
 printf '\nRun bub to open BUB Manager.\n' 
