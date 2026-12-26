@@ -48,15 +48,117 @@ trap fail ERR
 if [ "$(id -u)" != "0" ]; then
     abort_install "Please run as root."
 fi
-# Fresh installation only. Rust's authenticated durable recovery remains
-# available after an interrupted installation; Go never used this journal.
-if [[ ! -f "$BIN_DIR/.bub-install.pending.json" ]]; then
-    for existing in "$BIN_DIR/bub" "$BIN_DIR/bub-server" "$BIN_DIR/bub-client" "$BIN_DIR/bub-control-center" "$INSTALL_DIR/VERSION" /etc/bub-tunnel/tunnels /etc/bub-control-center.env /etc/bub-control-agent.env; do
-        if [[ -e "$existing" || -L "$existing" ]]; then
-            abort_install "Existing BUB installation detected. Uninstall it first; use Manager Update for installed Rust releases."
+# Fresh install or authenticated Rust recovery. A harmless leftover directory
+# is not an installation. Never remove user files to pass this preflight.
+bub_path_exists() { [[ -e "$1" || -L "$1" ]]; }
+bub_block() {
+    abort_install "Existing BUB installation or protected path detected: $1. Uninstall it first; use Manager Update for installed Rust releases."
+}
+bub_safe_regular() {
+    [[ ! -L "$1" && -f "$1" && $(stat -c '%u:%h' -- "$1") == 0:1 ]]
+}
+bub_safe_empty_directory() {
+    local entry mode
+    [[ ! -L "$1" && -d "$1" && $(stat -c '%u' -- "$1") == 0 ]] || return 1
+    mode=$(stat -c '%a' -- "$1") || return 1
+    (( (8#$mode & 0022) == 0 )) || return 1
+    entry=$(find "$1" -mindepth 1 -maxdepth 1 -printf x -quit) || return 1
+    [[ -z "$entry" ]]
+}
+bub_fresh_preflight() {
+    local p marker mode
+    if [[ -f "$BIN_DIR/.bub-install.pending.json" && ! -L "$BIN_DIR/.bub-install.pending.json" ]]; then
+        return 0
+    fi
+    for p in "$BIN_DIR/.bub-install.pending.json" "$BIN_DIR/bub" "$BIN_DIR/bub-server" "$BIN_DIR/bub-client" "$BIN_DIR/bub-control-center" "$BIN_DIR/bub-manager" "$BIN_DIR/bub-manager.sh"; do
+        if bub_path_exists "$p"; then bub_block "$p"; return 1; fi
+    done
+    for p in /etc/bub-control-center.env /etc/bub-control-agent.env; do
+        if bub_path_exists "$p"; then bub_block "$p"; return 1; fi
+    done
+    # Do not follow symlinked parent directories, even if the leaf looks empty.
+    for p in "$INSTALL_DIR" /etc/bub-tunnel; do
+        if bub_path_exists "$p"; then
+            if [[ -L "$p" || ! -d "$p" || $(stat -c '%u' -- "$p") != 0 ]]; then bub_block "$p"; return 1; fi
+            mode=$(stat -c '%a' -- "$p") || return 1
+            if (( (8#$mode & 0022) != 0 )); then bub_block "$p"; return 1; fi
         fi
     done
-fi
+    p=/etc/bub-tunnel/tunnels
+    if bub_path_exists "$p"; then
+        if ! bub_safe_empty_directory "$p"; then bub_block "$p"; return 1; fi
+        printf 'Empty BUB directory identified: %s\n' "$p"
+    fi
+    p="$INSTALL_DIR/VERSION"
+    if bub_path_exists "$p"; then
+        if ! bub_safe_regular "$p" || [[ $(stat -c '%s' -- "$p") -gt 64 ]]; then bub_block "$p"; return 1; fi
+        mode=$(stat -c '%a' -- "$p") || return 1
+        if (( (8#$mode & 0022) != 0 )); then bub_block "$p"; return 1; fi
+        marker=$(cat -- "$p") || return 1
+        if [[ ! "$marker" =~ ^(rust-)?v?[0-9]+\.[0-9]+\.[0-9]+$ ]]; then bub_block "$p"; return 1; fi
+        printf 'Orphan version marker identified: %s\n' "$p"
+    fi
+    # Preserve existing configuration in other locations, and reject active
+    # BUB services. On containers without systemd, the unit check is skipped.
+    if [[ -d /run/systemd/system ]] && command -v systemctl >/dev/null 2>&1; then
+        local units
+        units=$(systemctl list-units --type=service --state=active,activating,reloading,deactivating --no-legend --plain --no-pager 'bub-server*.service' 'bub-client*.service' 'bub-tunnel*.service' 'bub-control*.service' 'bub.service') || return 1
+        if [[ -n "$units" ]]; then bub_block 'active BUB service'; return 1; fi
+    fi
+    return 0
+}
+# Only normalise the exact, verified harmless paths after ReleaseAuth succeeds.
+# Rust still independently authenticates the staged release and installed state.
+bub_prepare_residue() {
+    local p entry backup mode
+    bub_fresh_preflight || return 1
+    if bub_path_exists "$BIN_DIR/.bub-install.pending.json"; then return 0; fi
+    if ! bub_path_exists /etc/bub-tunnel/tunnels && ! bub_path_exists "$INSTALL_DIR/VERSION"; then return 0; fi
+    # Do not normalise paths reached through an untrusted parent.
+    for p in /etc /opt /var /var/lib /usr /usr/local "$BIN_DIR"; do
+        if [[ -L "$p" || ! -d "$p" || $(stat -c '%u' -- "$p") != 0 ]]; then bub_block "$p"; return 1; fi
+        mode=$(stat -c '%a' -- "$p") || return 1
+        if (( (8#$mode & 0022) != 0 )); then bub_block "$p"; return 1; fi
+    done
+    # No extra persistent configuration may be present when treating these paths as residue.
+    for p in /etc/bub-tunnel /var/lib/bub-tunnel /var/lib/bub-control-center; do
+        if bub_path_exists "$p"; then
+            if [[ -L "$p" || ! -d "$p" || $(stat -c '%u' -- "$p") != 0 ]]; then bub_block "$p"; return 1; fi
+            mode=$(stat -c '%a' -- "$p") || return 1
+            if (( (8#$mode & 0022) != 0 )); then bub_block "$p"; return 1; fi
+            if [[ "$p" == /etc/bub-tunnel ]]; then
+                entry=$(find "$p" -mindepth 1 -maxdepth 1 ! -name tunnels -printf x -quit) || return 1
+            else
+                entry=$(find "$p" -mindepth 1 -maxdepth 1 -printf x -quit) || return 1
+            fi
+            if [[ -n "$entry" ]]; then bub_block "$p"; return 1; fi
+        fi
+    done
+    if bub_path_exists "$INSTALL_DIR"; then
+        entry=$(find "$INSTALL_DIR" -mindepth 1 -maxdepth 1 ! -name VERSION ! -name backups ! -name '.bub-installer-residue.*' -printf x -quit) || return 1
+        if [[ -n "$entry" ]]; then bub_block "$INSTALL_DIR"; return 1; fi
+        p="$INSTALL_DIR/backups"
+        if bub_path_exists "$p" && ! bub_safe_empty_directory "$p"; then bub_block "$p"; return 1; fi
+    fi
+    # A same-filesystem private backup preserves the old version bytes, ownership and mode.
+    # Never overwrite a backup, and never write a replacement VERSION ourselves.
+    p="$INSTALL_DIR/VERSION"
+    if bub_path_exists "$p"; then
+        if ! bub_safe_regular "$p" || [[ $(stat -c '%s' -- "$p") -gt 64 ]]; then bub_block "$p"; return 1; fi
+        backup=$(mktemp -d "$INSTALL_DIR/.bub-installer-residue.XXXXXXXX") || return 1
+        mv -- "$p" "$backup/VERSION" || return 1
+        printf 'Orphan version marker backed up: %s\n' "$backup/VERSION"
+    fi
+    p=/etc/bub-tunnel/tunnels
+    if bub_path_exists "$p"; then
+        if ! bub_safe_empty_directory "$p"; then bub_block "$p"; return 1; fi
+        # rmdir cannot remove any directory that contains user data.
+        rmdir -- "$p" || return 1
+        printf 'Empty BUB directory removed: %s\n' "$p"
+    fi
+}
+bub_fresh_preflight
+
 # Bootstrap logging must never follow a hostile link or block on a FIFO.
 # Python 3 is a bootstrap prerequisite, before package installation starts.
 export DEBIAN_FRONTEND=noninteractive
@@ -276,6 +378,7 @@ progress_to 80
 # The Rust path repeats archive authentication and verifies the whole staged
 # generation before touching installed files. Recovery uses this same entry,
 # even when an interrupted install made the live binaries fail closed.
+bub_prepare_residue
 NORMALIZED_VERSION="${REPO_REF#rust-v}"
 BUB_INTEGRITY_MANIFEST_FILE="$TMP/extracted/integrity.manifest" \
 BUB_INTEGRITY_ROOT="$TMP/extracted" \
