@@ -52,7 +52,7 @@ fi
 # is not an installation. Never remove user files to pass this preflight.
 bub_path_exists() { [[ -e "$1" || -L "$1" ]]; }
 bub_block() {
-    abort_install "Existing BUB installation or protected path detected: $1. Uninstall it first; use Manager Update for installed Rust releases."
+    abort_install "Existing BUB installation or protected path detected: $1. Active Go or incomplete/unverified product state cannot be overwritten."
 }
 bub_safe_regular() {
     [[ ! -L "$1" && -f "$1" && $(stat -c '%u:%h' -- "$1") == 0:1 ]]
@@ -105,7 +105,7 @@ bub_orphan_identity() {
 }
 bub_orphan_state_check() {
     local p units
-    for p in /etc/bub-control-center /etc/bub-control-agent /var/lib/bub-control-agent /opt/bub-control-center /opt/bub-control-agent /root/.bub /root/.config/bub; do
+    for p in /etc/bub-control-center /etc/bub-control-agent /var/lib/bub-control-agent /opt/bub-control-center /opt/bub-control-agent; do
         if bub_path_exists "$p"; then bub_block "$p"; return 1; fi
     done
     if [[ -d /run/systemd/system ]]; then
@@ -117,6 +117,7 @@ bub_orphan_state_check() {
         fi
         while read -r unit _; do
             case "$unit" in
+                *license-bot*|*license_bot*) continue ;;
                 bub*.service|bub*.timer|bub*.socket|bub*.path)
                     bub_block "existing BUB unit file: $unit"
                     return 1 ;;
@@ -143,7 +144,8 @@ state=pathlib.Path('/var/lib/bub')
 if os.path.lexists(state):
     if not safe_dir(state): raise SystemExit('Protected BUB state: '+str(state))
     for child in state.iterdir():
-        if child.name!='quality' or not safe_dir(child): raise SystemExit('Protected BUB state: '+str(child))
+        if child.name!='quality': continue
+        if not safe_dir(child): raise SystemExit('Protected BUB quality directory: '+str(child))
         for entry in child.iterdir():
             m=entry.lstat()
             if entry.suffix!='.json' or not stat.S_ISREG(m.st_mode) or m.st_uid!=0 or m.st_nlink!=1 or m.st_mode & 0o022:
@@ -193,7 +195,7 @@ for base in ('/etc/systemd/system','/run/systemd/system','/usr/lib/systemd/syste
     for dirpath, dirs, names in os.walk(str(root), followlinks=False):
         for name in dirs+names:
             q=pathlib.Path(dirpath)/name
-            if name.startswith('bub') and (name.endswith(('.service','.timer','.socket','.path','.service.d','.timer.d'))):
+            if name.startswith('bub') and not any(x in name for x in ('license-bot','license_bot')) and (name.endswith(('.service','.timer','.socket','.path','.service.d','.timer.d'))):
                 raise SystemExit('Protected BUB unit definition: '+str(q))
             if name.endswith(('.service','.timer','.socket','.path','.conf')):
                 try:
@@ -205,11 +207,58 @@ for base in ('/etc/systemd/system','/run/systemd/system','/usr/lib/systemd/syste
 BUB_ORPHAN_INSPECT
 }
 
+# A complete Rust generation is a candidate for the native authenticated update.
+# This is classification, not authentication: install-staged verifies the installed
+# signed generation before changing any product file. Never run unknown old code.
+bub_rust_update_candidate() {
+    local p name mode version
+    for p in /usr /usr/local "$BIN_DIR" /opt "$INSTALL_DIR"; do
+        [[ ! -L "$p" && -d "$p" && $(stat -c '%u' -- "$p") == 0 ]] || return 1
+        mode=$(stat -c '%a' -- "$p") || return 1
+        (( (8#$mode & 0022) == 0 )) || return 1
+    done
+    p="$INSTALL_DIR/VERSION"
+    bub_safe_regular "$p" || return 1
+    mode=$(stat -c '%a' -- "$p") || return 1
+    (( (8#$mode & 0022) == 0 )) || return 1
+    [[ $(stat -c '%s' -- "$p") -le 64 ]] || return 1
+    version=$(cat -- "$p") || return 1
+    [[ "$version" =~ ^(rust-)?v?[1-9][0-9]*\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || return 1
+    for name in bub bub-server bub-client bub-control-center; do
+        p="$BIN_DIR/$name"
+        bub_orphan_regular "$p" || return 1
+    done
+    return 0
+}
+# Disallow a downgrade even if an old valid release becomes latest.
+bub_validate_update_version() {
+    local requested="$1" current
+    if bub_path_exists "$BIN_DIR/.bub-install.pending.json"; then
+        # Native recovery owns the durable journal and its installed generation.
+        return 0
+    fi
+    if ! bub_rust_update_candidate; then return 0; fi
+    current=$(cat -- "$INSTALL_DIR/VERSION") || return 1
+    /usr/bin/python3 -I - "$current" "$requested" <<'BUB_VERSION_ORDER'
+import re,sys
+def ver(s):
+    m=re.fullmatch(r'(?:rust-)?v?([1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)',s)
+    if not m: raise SystemExit('Invalid Rust version')
+    v=tuple(map(int,m.groups()))
+    if any(n>2**64-1 for n in v): raise SystemExit('Invalid Rust version range')
+    return v
+if ver(sys.argv[2])<ver(sys.argv[1]):
+    raise SystemExit('Refusing to downgrade the installed Rust generation')
+print('BUB_INSTALL_MODE=AUTHENTICATED_UPDATE_OR_REINSTALL')
+BUB_VERSION_ORDER
+}
+
 bub_fresh_preflight() {
     local p marker mode
     if [[ -f "$BIN_DIR/.bub-install.pending.json" && ! -L "$BIN_DIR/.bub-install.pending.json" ]]; then
         return 0
     fi
+    if bub_rust_update_candidate; then return 0; fi
     for p in "$BIN_DIR/.bub-install.pending.json" "$BIN_DIR/bub" "$BIN_DIR/bub-server" "$BIN_DIR/bub-client" "$BIN_DIR/bub-manager.sh"; do
         if bub_path_exists "$p"; then bub_block "$p"; return 1; fi
     done
@@ -252,8 +301,17 @@ bub_fresh_preflight() {
     # BUB services. On containers without systemd, the unit check is skipped.
     if [[ -d /run/systemd/system ]] && command -v systemctl >/dev/null 2>&1; then
         local units
-        units=$(systemctl list-units --type=service --state=active,activating,reloading,deactivating --no-legend --plain --no-pager 'bub-server*.service' 'bub-client*.service' 'bub-tunnel*.service' 'bub-control*.service' 'bub.service') || return 1
-        if [[ -n "$units" ]]; then bub_block 'active BUB service'; return 1; fi
+        local unit
+        if ! units=$(LC_ALL=C SYSTEMD_COLORS=0 systemctl list-units --type=service --state=active,activating,reloading,deactivating --no-legend --plain --no-pager); then
+            abort_install 'Cannot inspect active systemd services.'; return 1
+        fi
+        while read -r unit _; do
+            case "$unit" in
+                *license-bot*|*license_bot*) continue ;;
+                bub-server*.service|bub-client*.service|bub-tunnel*.service|bub-control*.service|bub.service)
+                    bub_block "active BUB service: $unit"; return 1 ;;
+            esac
+        done <<< "$units"
     fi
     return 0
 }
@@ -293,6 +351,7 @@ bub_prepare_residue() {
     local p entry backup mode
     bub_fresh_preflight || return 1
     if bub_path_exists "$BIN_DIR/.bub-install.pending.json"; then return 0; fi
+    if bub_rust_update_candidate; then return 0; fi
     if ! bub_path_exists /etc/bub-tunnel/tunnels && ! bub_path_exists "$INSTALL_DIR/VERSION" && ! bub_orphan_any; then return 0; fi
     bub_residue_storage_check || return 1
     if bub_orphan_any; then
@@ -634,6 +693,7 @@ progress_to 80
 # even when an interrupted install made the live binaries fail closed.
 bub_prepare_residue >&3
 NORMALIZED_VERSION="${REPO_REF#rust-v}"
+bub_validate_update_version "$NORMALIZED_VERSION" >&3
 BUB_INTEGRITY_MANIFEST_FILE="$TMP/extracted/integrity.manifest" \
 BUB_INTEGRITY_ROOT="$TMP/extracted" \
     "$TMP/extracted/bub" install-staged "$TMP/release.body" "$ASSET_NAME" \
