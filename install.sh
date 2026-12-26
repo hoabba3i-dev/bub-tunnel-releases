@@ -136,7 +136,8 @@ for arg in sys.argv[1:]:
     targets[(target.st_dev,target.st_ino)]=p.name
 if not targets: raise SystemExit('Incomplete installation changed before recovery')
 # Quality measurements are historical data, not installation credentials.
-# Allow only the known quality tree; never move, rewrite, or delete its contents.
+# Quality filenames are data, not installation sentinels. Preserve all safe regular files,
+# including unfinished atomic writes, without reading or changing their contents.
 def safe_dir(p):
     m=p.lstat()
     return stat.S_ISDIR(m.st_mode) and m.st_uid==0 and not m.st_mode & 0o022
@@ -148,7 +149,7 @@ if os.path.lexists(state):
         if not safe_dir(child): raise SystemExit('Protected BUB quality directory: '+str(child))
         for entry in child.iterdir():
             m=entry.lstat()
-            if entry.suffix!='.json' or not stat.S_ISREG(m.st_mode) or m.st_uid!=0 or m.st_nlink!=1 or m.st_mode & 0o022:
+            if not stat.S_ISREG(m.st_mode) or m.st_uid!=0 or m.st_nlink!=1 or m.st_mode & 0o022:
                 raise SystemExit('Protected BUB quality entry: '+str(entry))
     print('BUB quality history preserved: '+str(state))
 # Check the actual executable inode as well as command names. Do not run old code.
