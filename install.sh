@@ -65,7 +65,7 @@ bub_safe_empty_directory() {
     entry=$(find "$1" -mindepth 1 -maxdepth 1 -printf x -quit) || return 1
     [[ -z "$entry" ]]
 }
-# A lone, inactive Control Center may be residue of an interrupted install.
+# An inactive incomplete installation may retain a Control Center and a known Manager launcher.
 # Never execute it, guess its provenance, or silently overwrite it.
 BUB_ORPHAN_APPROVED=no
 if [[ $# -eq 1 && "$1" == --recover-orphan-control-center ]]; then
@@ -81,6 +81,28 @@ bub_orphan_regular() {
     magic=$(od -An -N4 -tx1 -- "$p" | tr -d ' \n') || return 1
     [[ "$magic" == 7f454c46 ]]
 }
+# Only an exact, known forwarding script (never a generic executable) is recoverable.
+bub_orphan_manager_regular() {
+    local p="$1" mode
+    bub_safe_regular "$p" || return 1
+    mode=$(stat -c '%a' -- "$p") || return 1
+    (( (8#$mode & 07022) == 0 && (8#$mode & 0100) != 0 )) || return 1
+    [[ $(stat -c '%s' -- "$p") == 41 ]] || return 1
+    cmp -s -- "$p" <(printf '%s\n' '#!/bin/bash' 'exec /usr/local/bin/bub "$@"')
+}
+bub_orphan_any() {
+    bub_path_exists "$BIN_DIR/bub-control-center" || bub_path_exists "$BIN_DIR/bub-manager"
+}
+bub_orphan_identity() {
+    local p
+    for p in "$BIN_DIR/bub-control-center" "$BIN_DIR/bub-manager"; do
+        if bub_path_exists "$p"; then
+            stat -c '%d:%i:%s:%y:%z:%a:%u:%h' -- "$p" || return 1
+        else
+            printf 'ABSENT\n'
+        fi
+    done
+}
 bub_orphan_state_check() {
     local p units
     for p in /etc/bub-control-center /etc/bub-control-agent /var/lib/bub-control-agent /opt/bub-control-center /opt/bub-control-agent /root/.bub /root/.config/bub; do
@@ -91,11 +113,32 @@ bub_orphan_state_check() {
         units=$(systemctl list-unit-files --no-legend --no-pager 'bub*.service' 'bub*.timer' 'bub*.socket' 'bub*.path') || return 1
         if [[ -n "$units" ]]; then bub_block 'existing BUB unit files'; return 1; fi
     fi
-    /usr/bin/python3 -I - "$BIN_DIR/bub-control-center" <<'BUB_ORPHAN_INSPECT'
+    /usr/bin/python3 -I - "$BIN_DIR/bub-control-center" "$BIN_DIR/bub-manager" <<'BUB_ORPHAN_INSPECT'
 import os, pathlib, stat, sys
-p=pathlib.Path(sys.argv[1]); target=p.lstat()
-if not stat.S_ISREG(target.st_mode) or target.st_uid != 0 or target.st_nlink != 1 or target.st_mode & 0o7022:
-    raise SystemExit('Protected Control Center path: unexpected metadata')
+targets={}
+for arg in sys.argv[1:]:
+    p=pathlib.Path(arg)
+    try: target=p.lstat()
+    except FileNotFoundError: continue
+    if not stat.S_ISREG(target.st_mode) or target.st_uid != 0 or target.st_nlink != 1 or target.st_mode & 0o7022:
+        raise SystemExit('Protected BUB executable path: unexpected metadata '+str(p))
+    targets[(target.st_dev,target.st_ino)]=p.name
+if not targets: raise SystemExit('Incomplete installation changed before recovery')
+# Quality measurements are historical data, not installation credentials.
+# Allow only the known quality tree; never move, rewrite, or delete its contents.
+def safe_dir(p):
+    m=p.lstat()
+    return stat.S_ISDIR(m.st_mode) and m.st_uid==0 and not m.st_mode & 0o022
+state=pathlib.Path('/var/lib/bub')
+if os.path.lexists(state):
+    if not safe_dir(state): raise SystemExit('Protected BUB state: '+str(state))
+    for child in state.iterdir():
+        if child.name!='quality' or not safe_dir(child): raise SystemExit('Protected BUB state: '+str(child))
+        for entry in child.iterdir():
+            m=entry.lstat()
+            if entry.suffix!='.json' or not stat.S_ISREG(m.st_mode) or m.st_uid!=0 or m.st_nlink!=1 or m.st_mode & 0o022:
+                raise SystemExit('Protected BUB quality entry: '+str(entry))
+    print('BUB quality history preserved: '+str(state))
 # Check the actual executable inode as well as command names. Do not run old code.
 proc=pathlib.Path('/proc')
 if not (proc/'self/stat').is_file(): raise SystemExit('Cannot inspect running processes')
@@ -109,9 +152,11 @@ for d in proc.iterdir():
     try:
         m=(d/'exe').stat()
     except (FileNotFoundError, ProcessLookupError, PermissionError): m=None
-    if m is not None and (m.st_dev,m.st_ino)==(target.st_dev,target.st_ino):
-        raise SystemExit('Running Control Center executable: '+d.name)
-    if (command and os.path.basename(command[0])==b'bub-control-center') or comm.startswith(b'bub-control-cen'):
+    if m is not None and (m.st_dev,m.st_ino) in targets:
+        name=targets[(m.st_dev,m.st_ino)]
+        raise SystemExit(('Running Control Center executable: ' if name=='bub-control-center' else 'Running BUB Manager executable: ')+d.name)
+    names=(b'bub',b'bub-manager',b'bub-manager.sh',b'bub-server',b'bub-client',b'bub-control-center',b'bub-control-agent')
+    if (command and os.path.basename(command[0]) in names) or (len(command)>1 and os.path.basename(command[0]) in (b'bash',b'sh',b'dash') and os.path.basename(command[1]) in names) or comm in names or comm.startswith((b'bub-control-cen',b'bub-control-age')):
         # Check matching names in this installation's root, not an unrelated
         # host or container. Exact executable inode matches above always block.
         try:
@@ -130,7 +175,7 @@ for d in proc.iterdir():
                 left=rootmount(d/'mountinfo'); right=rootmount(proc/'self/mountinfo')
                 if left is not None and right is not None and left!=right: continue
             except (OSError,ValueError): pass
-        raise SystemExit('Running Control Center process: '+d.name)
+        raise SystemExit('Running BUB process: '+d.name)
 # Check unit definitions even if systemd is not running, including custom names.
 for base in ('/etc/systemd/system','/run/systemd/system','/usr/lib/systemd/system','/usr/local/lib/systemd/system','/lib/systemd/system','/etc/systemd/user','/usr/lib/systemd/user'):
     root=pathlib.Path(base)
@@ -142,8 +187,10 @@ for base in ('/etc/systemd/system','/run/systemd/system','/usr/lib/systemd/syste
                 raise SystemExit('Protected BUB unit definition: '+str(q))
             if name.endswith(('.service','.timer','.socket','.path','.conf')):
                 try:
-                    if q.is_file() and q.stat().st_size <= 1024*1024 and b'bub-control-center' in q.read_bytes():
-                        raise SystemExit('Protected Control Center unit reference: '+str(q))
+                    if q.is_file() and q.stat().st_size <= 1024*1024:
+                        content=q.read_bytes()
+                        if b'bub-control-center' in content: raise SystemExit('Protected Control Center unit reference: '+str(q))
+                        if any(x in content for x in (b'bub-manager',b'bub-server',b'bub-client',b'bub-control-agent',b'/usr/local/bin/bub ',b'/usr/local/bin/bub\n')): raise SystemExit('Protected BUB unit reference: '+str(q))
                 except FileNotFoundError: continue
 BUB_ORPHAN_INSPECT
 }
@@ -151,10 +198,10 @@ bub_confirm_orphan() {
     local answer
     if [[ "$BUB_ORPHAN_APPROVED" == yes ]]; then return 0; fi
     if ! ( : </dev/tty ) 2>/dev/null; then
-        abort_install 'Lone Control Center detected. Interactive approval required before backup; no files changed.'
+        abort_install 'Incomplete BUB installation detected. Interactive approval required before backup; no files changed.'
         return 1
     fi
-    printf '\nA lone Control Center executable was found with no detected BUB configuration or services.\nBack it up and continue installing BUB Rust? [y/N] ' >/dev/tty
+    printf '\nIncomplete BUB installation found (inactive Control Center and/or known Manager launcher).\nBack up the identified files, preserve quality history, and continue installing BUB Rust? [y/N] ' >/dev/tty
     IFS= read -r answer </dev/tty || return 1
     case "$answer" in y|Y|yes|YES|Yes) return 0;; *) abort_install 'Recovery cancelled; existing executable preserved.'; return 1;; esac
 }
@@ -164,13 +211,18 @@ bub_fresh_preflight() {
     if [[ -f "$BIN_DIR/.bub-install.pending.json" && ! -L "$BIN_DIR/.bub-install.pending.json" ]]; then
         return 0
     fi
-    for p in "$BIN_DIR/.bub-install.pending.json" "$BIN_DIR/bub" "$BIN_DIR/bub-server" "$BIN_DIR/bub-client" "$BIN_DIR/bub-manager" "$BIN_DIR/bub-manager.sh"; do
+    for p in "$BIN_DIR/.bub-install.pending.json" "$BIN_DIR/bub" "$BIN_DIR/bub-server" "$BIN_DIR/bub-client" "$BIN_DIR/bub-manager.sh"; do
         if bub_path_exists "$p"; then bub_block "$p"; return 1; fi
     done
     p="$BIN_DIR/bub-control-center"
     if bub_path_exists "$p"; then
         if ! bub_orphan_regular "$p"; then bub_block "$p"; return 1; fi
         printf 'Possible incomplete BUB installation: %s\n' "$p"
+    fi
+    p="$BIN_DIR/bub-manager"
+    if bub_path_exists "$p"; then
+        if ! bub_orphan_manager_regular "$p"; then bub_block "$p"; return 1; fi
+        printf 'Known orphan BUB Manager launcher: %s\n' "$p"
     fi
     for p in /etc/bub-control-center.env /etc/bub-control-agent.env; do
         if bub_path_exists "$p"; then bub_block "$p"; return 1; fi
@@ -242,32 +294,38 @@ bub_prepare_residue() {
     local p entry backup mode
     bub_fresh_preflight || return 1
     if bub_path_exists "$BIN_DIR/.bub-install.pending.json"; then return 0; fi
-    if ! bub_path_exists /etc/bub-tunnel/tunnels && ! bub_path_exists "$INSTALL_DIR/VERSION" && ! bub_path_exists "$BIN_DIR/bub-control-center"; then return 0; fi
+    if ! bub_path_exists /etc/bub-tunnel/tunnels && ! bub_path_exists "$INSTALL_DIR/VERSION" && ! bub_orphan_any; then return 0; fi
     bub_residue_storage_check || return 1
-    if bub_path_exists "$BIN_DIR/bub-control-center"; then
-        local approved_identity
-        approved_identity=$(stat -c '%d:%i:%s:%y:%z:%a:%u:%h' -- "$BIN_DIR/bub-control-center") || return 1
+    if bub_orphan_any; then
+        local approved_identity before after ccbackup name
+        approved_identity=$(bub_orphan_identity) || return 1
         bub_orphan_state_check || return 1
         bub_confirm_orphan || return 1
         bub_fresh_preflight || return 1
         if bub_path_exists "$BIN_DIR/.bub-install.pending.json"; then bub_block 'installation state changed'; return 1; fi
         bub_residue_storage_check || return 1
-        [[ $(stat -c '%d:%i:%s:%y:%z:%a:%u:%h' -- "$BIN_DIR/bub-control-center") == "$approved_identity" ]] || { bub_block 'Control Center changed during approval'; return 1; }
-    fi
-    p="$BIN_DIR/bub-control-center"
-    if bub_path_exists "$p"; then
-        local before after ccbackup
-        [[ -n "${approved_identity:-}" ]] || { bub_block 'Control Center appeared during recovery'; return 1; }
-        bub_orphan_regular "$p" || { bub_block "$p"; return 1; }
-        before=$(stat -c '%d:%i:%s:%y:%z:%a:%u:%h' -- "$p") || return 1
-        [[ "$before" == "$approved_identity" ]] || { bub_block 'Control Center changed during recovery'; return 1; }
+        [[ $(bub_orphan_identity) == "$approved_identity" ]] || { bub_block 'BUB executable state changed during approval'; return 1; }
         bub_orphan_state_check || return 1
-        bub_orphan_regular "$p" || { bub_block "$p"; return 1; }
-        after=$(stat -c '%d:%i:%s:%y:%z:%a:%u:%h' -- "$p") || return 1
-        [[ "$before" == "$after" ]] || { bub_block 'Control Center changed during recovery'; return 1; }
+        [[ $(bub_orphan_identity) == "$approved_identity" ]] || { bub_block 'BUB executable state changed during recovery'; return 1; }
         ccbackup=$(mktemp -d "$BIN_DIR/.bub-installer-residue.XXXXXXXX") || return 1
-        mv -T -- "$p" "$ccbackup/bub-control-center" || return 1
-        printf 'Orphan Control Center backed up: %s\n' "$ccbackup/bub-control-center"
+        # All files are classified before moving either. Preserve both in one
+        # private same-filesystem backup. No unknown executables are moved.
+        for name in bub-manager bub-control-center; do
+            p="$BIN_DIR/$name"
+            if bub_path_exists "$p"; then
+                if [[ "$name" == bub-manager ]]; then
+                    bub_orphan_manager_regular "$p" || { bub_block "$p"; return 1; }
+                else
+                    bub_orphan_regular "$p" || { bub_block "$p"; return 1; }
+                fi
+                mv -T -- "$p" "$ccbackup/$name" || return 1
+                if [[ "$name" == bub-manager ]]; then
+                    printf 'Orphan Manager launcher backed up: %s\n' "$ccbackup/$name"
+                else
+                    printf 'Orphan Control Center backed up: %s\n' "$ccbackup/$name"
+                fi
+            fi
+        done
     fi
     # A same-filesystem private backup preserves the old version bytes, ownership and mode.
     # Never overwrite a backup, and never write a replacement VERSION ourselves.
