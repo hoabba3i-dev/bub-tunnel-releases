@@ -356,29 +356,98 @@ if [[ ! -x /usr/bin/python3 ]]; then
     apt-get install -y --no-install-recommends python3
     BOOTSTRAP_APT_UPDATED=1
 fi
+LOG_FILE="$(
 /usr/bin/python3 -I - "$LOG_FILE" <<'BUB_LOG_SETUP'
-import os, pathlib, stat, sys
-path = pathlib.Path(sys.argv[1])
-current = pathlib.Path("/")
-for part in path.parent.parts[1:]:
-    current /= part
+import os, pathlib, stat, sys, tempfile
+
+DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+FILE_FLAGS = os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
+
+def require_directory(fd, label):
+    m = os.fstat(fd)
+    if not stat.S_ISDIR(m.st_mode) or m.st_uid != 0 or m.st_mode & 0o022:
+        raise ValueError('unsafe installer log directory: ' + str(label))
+
+def open_parent(path, create_last=False):
+    path = pathlib.Path(path)
+    if not path.is_absolute() or '..' in path.parts:
+        raise ValueError('invalid log path')
+    fd = os.open('/', DIR_FLAGS)
     try:
-        current.mkdir(mode=0o700)
-    except FileExistsError:
-        pass
-    meta = current.lstat()
-    if not stat.S_ISDIR(meta.st_mode) or meta.st_uid != 0 or meta.st_mode & 0o022:
-        raise ValueError("unsafe installer log directory")
-fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
-try:
-    meta = os.fstat(fd)
-    if not stat.S_ISREG(meta.st_mode) or meta.st_uid != 0 or meta.st_nlink != 1:
-        raise ValueError("unsafe installer log file")
-    os.fchmod(fd, 0o600)
-    os.ftruncate(fd, 0)
-finally:
-    os.close(fd)
+        require_directory(fd, '/')
+        current = pathlib.Path('/')
+        for i, name in enumerate(path.parts[1:]):
+            current /= name
+            if create_last and i == len(path.parts) - 2:
+                try:
+                    os.mkdir(name, mode=0o700, dir_fd=fd)
+                except FileExistsError:
+                    pass
+            try:
+                child = os.open(name, DIR_FLAGS, dir_fd=fd)
+            except OSError as e:
+                raise ValueError('unsafe or inaccessible installer log directory: ' + str(current)) from e
+            try:
+                require_directory(child, current)
+            except BaseException:
+                os.close(child)
+                raise
+            os.close(fd)
+            fd = child
+        return fd
+    except BaseException:
+        os.close(fd)
+        raise
+
+def create_log(path, create_last=False, exclusive=False):
+    path = pathlib.Path(path)
+    parent = open_parent(path.parent, create_last)
+    try:
+        # Reject special files before open, not only after opening a device.
+        try:
+            existing = os.stat(path.name, dir_fd=parent, follow_symlinks=False)
+        except FileNotFoundError:
+            existing = None
+        if existing is not None and (not stat.S_ISREG(existing.st_mode) or existing.st_uid != 0 or existing.st_nlink != 1):
+            raise ValueError('unsafe installer log file: ' + str(path))
+        flags = FILE_FLAGS | (os.O_EXCL if exclusive or existing is None else 0)
+        fd = os.open(path.name, flags, 0o600, dir_fd=parent)
+        try:
+            meta = os.fstat(fd)
+            if not stat.S_ISREG(meta.st_mode) or meta.st_uid != 0 or meta.st_nlink != 1:
+                raise ValueError('unsafe installer log file: ' + str(path))
+            os.fchmod(fd, 0o600)
+            os.ftruncate(fd, 0)
+        finally:
+            os.close(fd)
+    finally:
+        os.close(parent)
+    return path
+
+def select_log(primary, private_parent):
+    try:
+        return create_log(primary, create_last=True)
+    except (OSError, ValueError) as e:
+        print('Standard installer log unavailable: ' + str(e), file=sys.stderr)
+        print('Using a private installer log; existing log paths are unchanged.', file=sys.stderr)
+    parent = open_parent(private_parent)
+    try:
+        # Create a unique root-only log directory. The trusted parent has already
+        # been checked without following links; no permissions are relaxed.
+        folder = pathlib.Path(tempfile.mkdtemp(prefix='.bub-installer-log.', dir=str(private_parent)))
+        return create_log(folder / 'install.log', exclusive=True)
+    finally:
+        os.close(parent)
+
+if __name__ == '__main__':
+    try:
+        print(select_log(sys.argv[1], '/root'))
+    except (OSError, ValueError) as e:
+        print('Cannot create a secure installer log: ' + str(e), file=sys.stderr)
+        sys.exit(1)
 BUB_LOG_SETUP
+)"
+printf 'Installer log: %s\n' "$LOG_FILE"
 exec 3>>"$LOG_FILE"
 
 progress_to() {
