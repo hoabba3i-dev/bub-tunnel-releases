@@ -189,22 +189,63 @@ for d in proc.iterdir():
                 if left is not None and right is not None and left!=right: continue
             except (OSError,ValueError): pass
         raise SystemExit('Running BUB process: '+d.name)
-# Check unit definitions even if systemd is not running, including custom names.
-for base in ('/etc/systemd/system','/run/systemd/system','/usr/lib/systemd/system','/usr/local/lib/systemd/system','/lib/systemd/system','/etc/systemd/user','/usr/lib/systemd/user'):
-    root=pathlib.Path(base)
-    if not root.is_dir(): continue
-    for dirpath, dirs, names in os.walk(str(root), followlinks=False):
-        for name in dirs+names:
-            q=pathlib.Path(dirpath)/name
-            if name.startswith('bub') and not any(x in name for x in ('license-bot','license_bot')) and (name.endswith(('.service','.timer','.socket','.path','.service.d','.timer.d'))):
-                raise SystemExit('Protected BUB unit definition: '+str(q))
-            if name.endswith(('.service','.timer','.socket','.path','.conf')):
-                try:
-                    if q.is_file() and q.stat().st_size <= 1024*1024:
-                        content=q.read_bytes()
-                        if b'bub-control-center' in content: raise SystemExit('Protected Control Center unit reference: '+str(q))
-                        if any(x in content for x in (b'bub-manager',b'bub-server',b'bub-client',b'bub-control-agent',b'/usr/local/bin/bub ',b'/usr/local/bin/bub\n')): raise SystemExit('Protected BUB unit reference: '+str(q))
-                except FileNotFoundError: continue
+# Systemd drop-ins are configuration, not standalone unit definitions. An
+# orphan drop-in has no unit to configure. Preserve it without traversing it.
+# Retain checks of actual unit files, including custom unit names and effective
+# drop-ins for exact names, templates, dash-prefixes and unit types.
+unit_suffixes=('.service','.timer','.socket','.path')
+unit_scopes=(
+    ('/etc/systemd/system','/run/systemd/system','/usr/lib/systemd/system','/usr/local/lib/systemd/system','/lib/systemd/system'),
+    ('/etc/systemd/user','/usr/lib/systemd/user'),
+)
+def unit_entries(root):
+    try: return list(root.iterdir())
+    except FileNotFoundError: return []
+
+def effective_dropin(name,units):
+    if not name.endswith('.d'): return False
+    unit=name[:-2]
+    if unit in units: return True
+    if unit in ('service','timer','socket','path'):
+        return any(n.endswith('.'+unit) for n in units)
+    if not unit.endswith(unit_suffixes): return False
+    stem,kind=unit.rsplit('.',1)
+    if '@' in stem and not stem.endswith('@'):
+        if stem.split('@',1)[0]+'@.'+kind in units: return True
+    if stem.endswith(('@','-')):
+        return any(n.startswith(stem) and n.endswith('.'+kind) for n in units)
+    return False
+
+def product_unit(name):
+    return name.startswith('bub') and not any(x in name for x in ('license-bot','license_bot'))
+
+def inspect_unit_reference(q):
+    try:
+        if q.is_file() and q.stat().st_size <= 1024*1024:
+            content=q.read_bytes()
+            if b'bub-control-center' in content: raise SystemExit('Protected Control Center unit reference: '+str(q))
+            if any(x in content for x in (b'bub-manager',b'bub-server',b'bub-client',b'bub-control-agent',b'/usr/local/bin/bub ',b'/usr/local/bin/bub\n')): raise SystemExit('Protected BUB unit reference: '+str(q))
+    except FileNotFoundError: pass
+
+for scope in unit_scopes:
+    entries=[q for base in scope for q in unit_entries(pathlib.Path(base))]
+    definitions=[q for q in entries if q.name.endswith(unit_suffixes)]
+    for q in entries:
+        if q.name.endswith(('.wants','.requires','.upholds')) and q.is_dir():
+            definitions.extend(f for f in unit_entries(q) if f.name.endswith(unit_suffixes) and f.exists())
+    names={q.name for q in definitions}
+    for q in definitions:
+        if product_unit(q.name):
+            raise SystemExit('Protected BUB unit definition: '+str(q))
+        inspect_unit_reference(q)
+    for q in entries:
+        if not q.name.endswith('.d') or not effective_dropin(q.name,names):
+            continue
+        # Only associated drop-ins can affect a defined unit. Treat unreadable
+        # attached directories as an error, not as evidence of safe recovery.
+        for f in unit_entries(q):
+            if f.name.endswith('.conf'):
+                inspect_unit_reference(f)
 BUB_ORPHAN_INSPECT
 }
 
