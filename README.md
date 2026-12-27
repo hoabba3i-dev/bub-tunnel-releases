@@ -10,12 +10,12 @@
   <a href="#system-compatibility"><img src="https://img.shields.io/badge/GLIBC-2.28%2B-34495E?style=for-the-badge" alt="glibc 2.28 or newer — Compatibility"></a>
 </p>
 <p align="center">
-  <a href="#english-guide"><img src="https://img.shields.io/badge/English-A8D5E5?style=for-the-badge" alt="English" height="28"></a>
+  <a href="#english-guide"><img src="assets/nav-english.svg" alt="English" height="28"></a>
   <a href="#persian-guide"><img src="assets/persian-badge.svg" alt="فارسی" height="28"></a>
-  <a href="#installation"><img src="https://img.shields.io/badge/Install-A8D5E5?style=for-the-badge" alt="Install" height="28"></a>
-  <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases"><img src="https://img.shields.io/badge/Releases-A8D5E5?style=for-the-badge" alt="Releases" height="28"></a>
-  <a href="#documentation"><img src="https://img.shields.io/badge/Documentation-A8D5E5?style=for-the-badge" alt="Documentation" height="28"></a>
-  <a href="#support"><img src="https://img.shields.io/badge/Support-A8D5E5?style=for-the-badge" alt="Support" height="28"></a>
+  <a href="#installation"><img src="assets/nav-install.svg" alt="Install" height="28"></a>
+  <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases"><img src="assets/nav-releases.svg" alt="Releases" height="28"></a>
+  <a href="#documentation"><img src="assets/nav-documentation.svg" alt="Documentation" height="28"></a>
+  <a href="#support"><img src="assets/nav-support.svg" alt="Support" height="28"></a>
 </p>
 
 BUB Tunnel is a Linux network tunneling and management platform with Reverse and Direct modes, a unified transport catalog, smart diagnostics, resilience features and centralized administration. Version 1.0.0 introduced the rebuilt Rust core. The current stable release is v1.0.1.
