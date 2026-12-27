@@ -5,12 +5,12 @@
 <h1 align="center">BUB TUNNEL</h1>
 <p align="center"><strong>Rust Core · Smart Diagnostics · Unified Management</strong></p>
 <p align="center">
-  <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0%20Stable-20885A?style=for-the-badge" alt="Rust v1.0.0 Stable"></a>
+  <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1"><img src="https://img.shields.io/badge/Release-v1.0.1%20Stable-20885A?style=for-the-badge" alt="Rust v1.0.1 Stable"></a>
   <img src="https://img.shields.io/badge/Linux-AMD64%20%7C%20ARM64-34495E?style=for-the-badge" alt="Linux AMD64 and ARM64">
   <img src="https://img.shields.io/badge/GLIBC-2.28%2B-34495E?style=for-the-badge" alt="glibc 2.28 or newer">
 </p>
 <p align="center">
-  <a href="#english-guide">English</a> · <a href="#persian-guide">فارسی</a> · <a href="#installation">Install</a> · <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.0">Releases</a> · <a href="#documentation">Documentation</a> · <a href="#support">Support</a>
+  <a href="#english-guide">English</a> · <a href="#persian-guide">فارسی</a> · <a href="#installation">Install</a> · <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1">Releases</a> · <a href="#documentation">Documentation</a> · <a href="#support">Support</a>
 </p>
 
 BUB Tunnel is a Linux network tunneling and management platform with Reverse and Direct modes, a unified transport catalog, smart diagnostics, resilience features and centralized administration. Version 1.0.0 introduces the rebuilt Rust core.
@@ -39,7 +39,7 @@ The installer selects AMD64 or ARM64, installs prerequisites, downloads the curr
 
 | Edition | Release | Status |
 | --- | --- | --- |
-| Rust | [v1.0.0](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.0) | Current stable release |
+| Rust | [v1.0.1](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1) | Current stable release |
 | Go | [v0.91.0](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/v0.91.0) | Legacy release |
 
 The Rust and Go update channels are separate. The public main-branch installer now installs Rust.
@@ -110,10 +110,10 @@ No manual Rust toolchain installation or glibc upgrade is required on a supporte
 
 | Architecture | Signed binary archive |
 | --- | --- |
-| AMD64 | [bub-rust-v1.0.0-linux-amd64.tar.gz](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/download/rust-v1.0.0/bub-rust-v1.0.0-linux-amd64.tar.gz) |
-| ARM64 | [bub-rust-v1.0.0-linux-arm64.tar.gz](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/download/rust-v1.0.0/bub-rust-v1.0.0-linux-arm64.tar.gz) |
+| AMD64 | [bub-rust-v1.0.1-linux-amd64.tar.gz](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/download/rust-v1.0.1/bub-rust-v1.0.1-linux-amd64.tar.gz) |
+| ARM64 | [bub-rust-v1.0.1-linux-arm64.tar.gz](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/download/rust-v1.0.1/bub-rust-v1.0.1-linux-arm64.tar.gz) |
 
-Each archive contains `bub`, `bub-server`, `bub-client`, `bub-control-center` and the signed `integrity.manifest`. ReleaseAuth metadata in the [release notes](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.0) authenticates the archive hashes.
+Each archive contains `bub`, `bub-server`, `bub-client`, `bub-control-center` and the signed `integrity.manifest`. ReleaseAuth metadata in the [release notes](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1) authenticates the archive hashes.
 
 Use the current **main-branch installer** above rather than the historical installer snapshot attached to the release. The product source, signing private keys, License Bot source, credentials and private configurations are not included in the distributed binary archives.
 
@@ -123,7 +123,7 @@ Use the current **main-branch installer** above rather than the historical insta
 
 # راهنمای فارسی BUB TUNNEL
 
-باب تانل یک پلتفرم ساخت و مدیریت تونل شبکه در لینوکس است. نسخه **Rust v1.0.0** با هسته بازنویسی‌شده، مدیریت یکپارچه، تشخیص هوشمند ارتباط، امکانات پایداری و امنیت انتشار، به‌صورت نسخه پایدار عمومی در دسترس است.
+باب تانل یک پلتفرم ساخت و مدیریت تونل شبکه در لینوکس است. نسخه **Rust v1.0.1** با اصلاحات AI Core و هسته بازنویسی‌شده، مدیریت یکپارچه، تشخیص هوشمند ارتباط، امکانات پایداری و امنیت انتشار، به‌صورت نسخه پایدار عمومی در دسترس است.
 
 <a id="fa-installation"></a>
 ## نصب و بروزرسانی
@@ -174,15 +174,15 @@ curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/ma
 
 | مورد | وضعیت |
 | --- | --- |
-| نسخه پایدار فعلی | [Rust v1.0.0](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.0) |
+| نسخه پایدار فعلی | [Rust v1.0.1](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1) |
 | معماری | AMD64 و ARM64 |
 | حداقل ABI کتابخانه سیستم | glibc 2.28 |
 | سیستم‌های آزموده‌شده برای نصب | Ubuntu 20.04 و Ubuntu 26.04 روی AMD64؛ Ubuntu 20.04 روی ARM64 با QEMU |
 | نسخه قدیمی Go | [v0.91.0](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/v0.91.0) |
 
-نیازی به نصب دستی Rust یا ارتقای glibc در سیستم سازگار نیست. سازگاری همه توزیع‌های لینوکس صرفاً با نسخه glibc تضمین نمی‌شود. آزمون بروزرسانی بین دو نسخه رسمی متفاوت Rust و سخت‌افزار واقعی ARM64 هنوز انجام نشده است.
+نیازی به نصب دستی Rust یا ارتقای glibc در سیستم سازگار نیست. سازگاری همه توزیع‌های لینوکس صرفاً با نسخه glibc تضمین نمی‌شود. بروزرسانی واقعی v1.0.0 به v1.0.1 در محیط ایزوله AMD64 بررسی شده است؛ آزمون روی سخت‌افزار واقعی ARM64 و پذیرش عملی سه نود انجام نشده است.
 
-[فهرست راهنماهای فارسی](docs/fa/README.md) · [مستندات انگلیسی](docs/en/README.md) · [فایل‌های رسمی انتشار](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.0)
+[فهرست راهنماهای فارسی](docs/fa/README.md) · [مستندات انگلیسی](docs/en/README.md) · [فایل‌های رسمی انتشار](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1)
 
 برای نصب از دستور رسمی شاخه main استفاده کنید؛ فایل install.sh پیوست Release نسخه اولیه نصاب است. آرشیوهای باینری امضاشده منتشر می‌شوند و سورس خصوصی، کلیدهای امضا و اطلاعات محرمانه در آنها قرار ندارند.
 
