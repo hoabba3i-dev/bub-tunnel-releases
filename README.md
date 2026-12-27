@@ -6,11 +6,16 @@
 <p align="center"><strong>Rust Core · Smart Diagnostics · Unified Management</strong></p>
 <p align="center">
   <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1"><img src="https://img.shields.io/badge/Release-v1.0.1%20Stable-20885A?style=for-the-badge" alt="Rust v1.0.1 Stable"></a>
-  <img src="https://img.shields.io/badge/Linux-AMD64%20%7C%20ARM64-34495E?style=for-the-badge" alt="Linux AMD64 and ARM64">
-  <img src="https://img.shields.io/badge/GLIBC-2.28%2B-34495E?style=for-the-badge" alt="glibc 2.28 or newer">
+  <a href="#signed-downloads"><img src="https://img.shields.io/badge/Linux-AMD64%20%7C%20ARM64-34495E?style=for-the-badge" alt="Linux AMD64 and ARM64 — Downloads"></a>
+  <a href="#system-compatibility"><img src="https://img.shields.io/badge/GLIBC-2.28%2B-34495E?style=for-the-badge" alt="glibc 2.28 or newer — Compatibility"></a>
 </p>
 <p align="center">
-  <a href="#english-guide">English</a> · <a href="#persian-guide">فارسی</a> · <a href="#installation">Install</a> · <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1">Releases</a> · <a href="#documentation">Documentation</a> · <a href="#support">Support</a>
+  <a href="#english-guide"><img src="https://img.shields.io/badge/English-A8D5E5?style=for-the-badge" alt="English" height="28"></a>
+  <a href="#persian-guide"><img src="assets/persian-badge.svg" alt="فارسی" height="28"></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/Install-A8D5E5?style=for-the-badge" alt="Install" height="28"></a>
+  <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases"><img src="https://img.shields.io/badge/Releases-A8D5E5?style=for-the-badge" alt="Releases" height="28"></a>
+  <a href="#documentation"><img src="https://img.shields.io/badge/Documentation-A8D5E5?style=for-the-badge" alt="Documentation" height="28"></a>
+  <a href="#support"><img src="https://img.shields.io/badge/Support-A8D5E5?style=for-the-badge" alt="Support" height="28"></a>
 </p>
 
 BUB Tunnel is a Linux network tunneling and management platform with Reverse and Direct modes, a unified transport catalog, smart diagnostics, resilience features and centralized administration. Version 1.0.0 introduced the rebuilt Rust core. The current stable release is v1.0.1.
@@ -95,6 +100,7 @@ PRO production transports require a valid license. Options depend on direction, 
 
 Manage registered nodes and logical tunnels from a central Web Panel or Telegram Bot. Inspect endpoint health, traffic, logs and supported diagnostics; perform supported service actions, transport changes, scheduled operations, backup/restore and Mix Core live carrier management. The management plane is separate from the transport runtime.
 
+<a id="system-compatibility"></a>
 ## Compatibility
 
 | Item | Requirement or verification |
@@ -128,6 +134,7 @@ No manual Rust toolchain installation or glibc upgrade is required on a supporte
 | Control Center | [Guide](docs/en/control-center.md) | [راهنمای Control Center](docs/fa/control-center.md) |
 | Advanced monitoring | [Guide](docs/en/monitoring.md) | [مانیتورینگ پیشرفته](docs/fa/monitoring.md) |
 
+<a id="signed-downloads"></a>
 ## Downloads & release integrity
 
 | Architecture | Signed binary archive |
