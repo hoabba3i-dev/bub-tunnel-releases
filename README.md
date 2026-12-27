@@ -67,6 +67,20 @@ Diagnostic recommendations depend on the measurements and their confidence; inco
 
 The 178 targeted source tests passed. The signed release also passed isolated fresh-install, reinstall and v1.0.0-to-v1.0.1 update checks. Live three-node acceptance and an interactive version-changing Manager update remain unverified. If an earlier v1.0.1 build is already installed, use the supported signed same-version reinstall to obtain the revised build; allow for service restarts.
 
+## AI Core — getting started
+
+**Pair the nodes and turn on Behavior Log before collecting history.**
+
+1. On the main server, open Manager → **AI Core → [P] Pair Nodes → [1] Pair Nodes → Generate Pairing Code**. Enter the number of remote nodes when prompted, choose a reachable management address and approve the invitation.
+2. On the remote server, open **AI Core → [P] Pair Nodes → [1] Pair Nodes → Enter Pairing Code**, then paste the code. Keep the main console open; use a fresh, single-use code for each peer (expires in 3 minutes). To add a peer later, use **Add Node**. Check Connection Status.
+3. Select each peer through **Pair Nodes → Manage Nodes**, return to AI Core, and turn **[4] Behavior Log** ON if it is OFF. For evidence on both sides, enable logging on both ends. Without it, new eligible tests are not saved. Learning is available under **[6] History → Learning**; resume if paused.
+4. Run **[1] Smart Transport Finder**, select the intended peer(s) or `A` when offered, choose Reverse/Direct for standalone tests, and review the test scope. Standalone Finder does not require an existing production tunnel when paired-diagnostic scope is authorized on both nodes.
+5. Run **[2] Live Test → Test Current Tunnel** for an existing authorized tunnel and **[3] Historical Recommendations** to review saved measurements. Server Optimization, History and Network Intelligence provide further analysis, diagnosis and reports.
+
+The reported two-peer acceptance run completed **104/104 isolated Finder rounds** and **2/2 Live Tests**. Provisional scores, missing evidence and untested paths must not be interpreted as verified results.
+
+[Full AI Core setup, pairing, logging and troubleshooting guide](docs/en/ai-core.md)
+
 ## Transport catalog
 
 | Direction | FREE | PRO |
@@ -171,6 +185,24 @@ curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/ma
 | Mix Core، HyperTun و Nexus | مدیریت Carrierها، بازیابی ارتباط و چندمسیره در حالت‌های پشتیبانی‌شده |
 | Backup & Recovery | بکاپ رمزگذاری‌شده، Restore، نقاط بازیابی، انتقال کنترل سنتر و جایگزینی نود |
 | امنیت انتشار | امضای دیجیتال، کنترل یکپارچگی باینری‌ها و آپدیت احرازشده |
+
+## راه‌اندازی و استفاده از هوش مصنوعی (AI Core)
+
+**قبل از جمع‌آوری تاریخچه، نودها را Pair و Behavior Log را روشن کنید.**
+
+۱. در سرور اصلی وارد Manager → **AI Core → [P] Pair Nodes → [1] Pair Nodes → Generate Pairing Code** شوید. تعداد نودهای مقابل را در صورت درخواست وارد کنید، آدرس مدیریتی قابل دسترسی را انتخاب و دعوت‌نامه را تأیید کنید.
+
+۲. در سرور مقابل وارد **AI Core → [P] Pair Nodes → [1] Pair Nodes → Enter Pairing Code** شوید و کد را وارد کنید. کنسول سرور اصلی را باز نگه دارید؛ برای هر نود از کد تازه و یک‌بارمصرف (اعتبار ۳ دقیقه) استفاده کنید. برای افزودن نود بعدی از Add Node استفاده کنید و Connection Status را بررسی کنید.
+
+۳. از **Pair Nodes → Manage Nodes** هر نود را انتخاب کنید و به AI Core برگردید. اگر **[4] Behavior Log** خاموش است، آن را روشن کنید. برای ثبت شواهد هر دو سمت، در هر دو سمت Pairing فعال باشد. بدون آن نتایج واجد شرایط جدید در تاریخچه ذخیره نمی‌شوند. برای یادگیری از **[6] History → Learning** استفاده کنید و اگر متوقف است Resume را بزنید.
+
+۴. وارد **[1] Smart Transport Finder** شوید و یک یا چند نود یا در صورت نمایش گزینه، `A` برای همه را انتخاب کنید. در حالت مستقل، Reverse یا Direct و محدوده تست را بررسی کنید. Finder مستقل در صورت مجوز تشخیصی هر دو سمت، بدون تونل عملیاتی موجود قابل استفاده است.
+
+۵. از **[2] Live Test → Test Current Tunnel** برای تونل موجود و مجاز و از **[3] Historical Recommendations** برای دیدن نتایج ذخیره‌شده استفاده کنید. Server Optimization، History و Network Intelligence نیز امکانات تحلیل، تشخیص و گزارش را ارائه می‌کنند.
+
+در اجرای عملی گزارش‌شده روی دو نود، **۱۰۴ از ۱۰۴ دور Finder** و **۲ از ۲ Live Test** موفق بودند. پیشنهاد موقت، شواهد ناکافی یا مسیر آزموده‌نشده را نتیجه قطعی در نظر نگیرید.
+
+[راهنمای کامل اتصال نودها، تنظیم Behavior Log، تست‌ها و رفع خطاهای AI Core](docs/fa/ai-core.md)
 
 ## ترنسپورت‌های Rust
 
