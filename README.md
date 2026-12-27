@@ -13,7 +13,7 @@
   <a href="#english-guide">English</a> · <a href="#persian-guide">فارسی</a> · <a href="#installation">Install</a> · <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1">Releases</a> · <a href="#documentation">Documentation</a> · <a href="#support">Support</a>
 </p>
 
-BUB Tunnel is a Linux network tunneling and management platform with Reverse and Direct modes, a unified transport catalog, smart diagnostics, resilience features and centralized administration. Version 1.0.0 introduces the rebuilt Rust core.
+BUB Tunnel is a Linux network tunneling and management platform with Reverse and Direct modes, a unified transport catalog, smart diagnostics, resilience features and centralized administration. Version 1.0.0 introduced the rebuilt Rust core. The current stable release is v1.0.1.
 
 <a id="english-guide"></a>
 <a id="installation"></a>
@@ -59,6 +59,14 @@ The Rust and Go update channels are separate. The public main-branch installer n
 
 Diagnostic recommendations depend on the measurements and their confidence; incomplete or differently scoped results are not treated as equivalent.
 
+### v1.0.1 maintenance update
+
+- AI Core: revised multi-peer authentication timeout handling and diagnostics.
+- Telegram Bot: improved Offline, Recovered and Warning messages, transport labels and duration formatting.
+- Manager: updated the post-install relaunch and version-display behavior for Update and Manual Update.
+
+The 178 targeted source tests passed. The signed release also passed isolated fresh-install, reinstall and v1.0.0-to-v1.0.1 update checks. Live three-node acceptance and an interactive version-changing Manager update remain unverified. If an earlier v1.0.1 build is already installed, use the supported signed same-version reinstall to obtain the revised build; allow for service restarts.
+
 ## Transport catalog
 
 | Direction | FREE | PRO |
@@ -83,7 +91,7 @@ Manage registered nodes and logical tunnels from a central Web Panel or Telegram
 | Tested installation | Ubuntu 20.04 on AMD64 and emulated ARM64; Ubuntu 26.04 on AMD64 |
 | Minimum ABI startup | Four executables on glibc 2.28 for each architecture; ARM64 via QEMU |
 
-No manual Rust toolchain installation or glibc upgrade is required on a supported system. Compatibility with every distribution is not implied by the glibc ABI alone. A full update between two different public Rust versions and native ARM64 hardware acceptance have not yet been tested.
+No manual Rust toolchain installation or glibc upgrade is required on a supported system. Compatibility with every distribution is not implied by the glibc ABI alone. A signed v1.0.0-to-v1.0.1 update was verified in an isolated AMD64 environment. Live migration of active systemd services and native ARM64 hardware acceptance remain unverified.
 
 ## Documentation
 
@@ -143,6 +151,14 @@ curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/ma
 
 [راهنمای کامل نصب و بروزرسانی](docs/fa/installation.md)
 
+## اصلاحات نسخه 1.0.1
+
+- AI Core: اصلاح مدیریت مهلت احراز هویت چند نود و پیام‌های تشخیصی.
+- ربات تلگرام: نمایش خواناتر هشدارهای Offline، Recovered و Warning، نام ترنسپورت و مدت قطعی.
+- Manager: اصلاح اجرای مجدد Manager و نمایش نسخه پس از نصب موفق در مسیرهای Update و Manual Update.
+
+هر ۱۷۸ آزمون هدفمند سورس موفق بوده‌اند. نصب جدید، نصب مجدد و بروزرسانی امضاشده از 1.0.0 به 1.0.1 نیز در محیط ایزوله تأیید شده‌اند. پذیرش عملی سه نود و بروزرسانی تعاملی Manager بین دو نسخه هنوز تأیید نشده‌اند. اگر ساخت قبلی 1.0.1 را نصب کرده‌اید، برای دریافت ساخت اصلاح‌شده از مسیر رسمی نصب مجدد امضاشده همان نسخه استفاده کنید؛ ممکن است سرویس‌ها مجدداً راه‌اندازی شوند.
+
 ## قابلیت‌ها
 
 | بخش | امکانات |
@@ -180,7 +196,7 @@ curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/ma
 | سیستم‌های آزموده‌شده برای نصب | Ubuntu 20.04 و Ubuntu 26.04 روی AMD64؛ Ubuntu 20.04 روی ARM64 با QEMU |
 | نسخه قدیمی Go | [v0.91.0](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/v0.91.0) |
 
-نیازی به نصب دستی Rust یا ارتقای glibc در سیستم سازگار نیست. سازگاری همه توزیع‌های لینوکس صرفاً با نسخه glibc تضمین نمی‌شود. بروزرسانی واقعی v1.0.0 به v1.0.1 در محیط ایزوله AMD64 بررسی شده است؛ آزمون روی سخت‌افزار واقعی ARM64 و پذیرش عملی سه نود انجام نشده است.
+نیازی به نصب دستی Rust یا ارتقای glibc در سیستم سازگار نیست. سازگاری همه توزیع‌های لینوکس صرفاً با نسخه glibc تضمین نمی‌شود. بروزرسانی واقعی v1.0.0 به v1.0.1 در محیط ایزوله AMD64 بررسی شده است؛ آزمون روی سخت‌افزار واقعی ARM64، مهاجرت سرویس‌های فعال systemd و پذیرش عملی سه نود هنوز تأیید نشده‌اند.
 
 [فهرست راهنماهای فارسی](docs/fa/README.md) · [مستندات انگلیسی](docs/en/README.md) · [فایل‌های رسمی انتشار](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1)
 
