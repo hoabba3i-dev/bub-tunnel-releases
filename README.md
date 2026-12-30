@@ -5,7 +5,7 @@
 <h1 align="center">BUB TUNNEL</h1>
 <p align="center"><strong>Rust Core · Smart Diagnostics · Unified Management</strong></p>
 <p align="center">
-  <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1"><img src="https://img.shields.io/badge/Release-v1.0.1%20Stable-20885A?style=for-the-badge" alt="Rust v1.0.1 Stable"></a>
+  <a href="https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.2"><img src="https://img.shields.io/badge/Release-v1.0.2%20Stable-20885A?style=for-the-badge" alt="Rust v1.0.2 Stable"></a>
   <a href="#signed-downloads"><img src="https://img.shields.io/badge/Linux-AMD64%20%7C%20ARM64-34495E?style=for-the-badge" alt="Linux AMD64 and ARM64 — Downloads"></a>
   <a href="#system-compatibility"><img src="https://img.shields.io/badge/GLIBC-2.28%2B-34495E?style=for-the-badge" alt="glibc 2.28 or newer — Compatibility"></a>
 </p>
@@ -18,7 +18,7 @@
   <a href="#support"><img src="assets/nav-support.svg" alt="Support" height="28"></a>
 </p>
 
-BUB Tunnel is a Linux network tunneling and management platform with Reverse and Direct modes, a unified transport catalog, smart diagnostics, resilience features and centralized administration. Version 1.0.0 introduced the rebuilt Rust core. The current stable release is v1.0.1.
+BUB Tunnel is a Linux network tunneling and management platform with Reverse and Direct modes, a unified transport catalog, smart diagnostics, resilience features and centralized administration. Version 1.0.0 introduced the rebuilt Rust core. The current published stable release is v1.0.2.
 
 <a id="english-guide"></a>
 <a id="installation"></a>
@@ -44,7 +44,8 @@ The installer selects AMD64 or ARM64, installs prerequisites, downloads the curr
 
 | Edition | Release | Status |
 | --- | --- | --- |
-| Rust | [v1.0.1](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1) | Current stable release |
+| Rust | [v1.0.2](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.2) | Current stable release |
+| Rust | [v1.0.1](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1) | Previous stable release |
 | Go | [v0.91.0](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/v0.91.0) | Legacy release |
 
 The Rust and Go update channels are separate. The public main-branch installer now installs Rust.
@@ -64,7 +65,15 @@ The Rust and Go update channels are separate. The public main-branch installer n
 
 Diagnostic recommendations depend on the measurements and their confidence; incomplete or differently scoped results are not treated as equivalent.
 
-### v1.0.1 maintenance update
+### v1.0.2 release — 30 December 2026
+
+- Signed, obfuscated Linux AMD64 and ARM64 release binaries, four executables per architecture.
+- Release preparation, integrity and anti-patch gates passed (8/8 binaries); all three public assets matched their prepared SHA-256 hashes after publication.
+- No private product source or internal build reports are included in the release assets.
+
+Authenticated installation/update and live server acceptance for v1.0.2 have not yet been verified. Installation requires valid ReleaseAuth metadata in the release notes; the installer must not proceed without successful signature and archive verification.
+
+### v1.0.1 maintenance update (previous release)
 
 - AI Core: revised multi-peer authentication timeout handling and diagnostics.
 - Telegram Bot: improved Offline, Recovered and Warning messages, transport labels and duration formatting.
@@ -139,10 +148,10 @@ No manual Rust toolchain installation or glibc upgrade is required on a supporte
 
 | Architecture | Signed binary archive |
 | --- | --- |
-| AMD64 | [bub-rust-v1.0.1-linux-amd64.tar.gz](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/download/rust-v1.0.1/bub-rust-v1.0.1-linux-amd64.tar.gz) |
-| ARM64 | [bub-rust-v1.0.1-linux-arm64.tar.gz](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/download/rust-v1.0.1/bub-rust-v1.0.1-linux-arm64.tar.gz) |
+| AMD64 | [bub-rust-v1.0.2-linux-amd64.tar.gz](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/download/rust-v1.0.2/bub-rust-v1.0.2-linux-amd64.tar.gz) |
+| ARM64 | [bub-rust-v1.0.2-linux-arm64.tar.gz](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/download/rust-v1.0.2/bub-rust-v1.0.2-linux-arm64.tar.gz) |
 
-Each archive contains `bub`, `bub-server`, `bub-client`, `bub-control-center` and the signed `integrity.manifest`. ReleaseAuth metadata in the [release notes](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1) authenticates the archive hashes.
+Each archive contains `bub`, `bub-server`, `bub-client`, `bub-control-center` and the signed `integrity.manifest`. Valid signed ReleaseAuth metadata in the [release notes](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.2) is required to authenticate the archive hashes.
 
 Use the current **main-branch installer** above rather than the historical installer snapshot attached to the release. The product source, signing private keys, License Bot source, credentials and private configurations are not included in the distributed binary archives.
 
@@ -152,7 +161,7 @@ Use the current **main-branch installer** above rather than the historical insta
 
 # راهنمای فارسی BUB TUNNEL
 
-باب تانل یک پلتفرم ساخت و مدیریت تونل شبکه در لینوکس است. نسخه **Rust v1.0.1** با اصلاحات AI Core و هسته بازنویسی‌شده، مدیریت یکپارچه، تشخیص هوشمند ارتباط، امکانات پایداری و امنیت انتشار، به‌صورت نسخه پایدار عمومی در دسترس است.
+باب تانل یک پلتفرم ساخت و مدیریت تونل شبکه در لینوکس است. نسخه پایدار عمومی فعلی **Rust v1.0.2** است؛ با هسته بازنویسی‌شده، مدیریت یکپارچه، تشخیص هوشمند ارتباط، امکانات پایداری و امنیت انتشار.
 
 <a id="fa-installation"></a>
 ## نصب و بروزرسانی
@@ -172,7 +181,15 @@ curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/ma
 
 [راهنمای کامل نصب و بروزرسانی](docs/fa/installation.md)
 
-## اصلاحات نسخه 1.0.1
+## انتشار نسخه 1.0.2 — ۹ دی ۱۴۰۵
+
+- انتشار باینری‌های امضاشده و مبهم‌سازی‌شده برای AMD64 و ARM64؛ چهار فایل اجرایی برای هر معماری.
+- موفقیت گیت‌های آماده‌سازی، یکپارچگی و Anti-Patch برای هر ۸ باینری و تطبیق SHA-256 هر سه فایل عمومی پس از انتشار.
+- عدم انتشار سورس خصوصی محصول و گزارش‌های داخلی بیلد.
+
+نصب و بروزرسانی احرازشده و پذیرش عملی روی سرورها برای نسخه 1.0.2 هنوز تأیید نشده‌اند. نصب نیازمند اطلاعات امضاشده معتبر ReleaseAuth در توضیحات انتشار و موفقیت بررسی امضا و آرشیو است.
+
+## اصلاحات نسخه قبلی 1.0.1
 
 - AI Core: اصلاح مدیریت مهلت احراز هویت چند نود و پیام‌های تشخیصی.
 - ربات تلگرام: نمایش خواناتر هشدارهای Offline، Recovered و Warning، نام ترنسپورت و مدت قطعی.
@@ -229,7 +246,7 @@ curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/ma
 
 | مورد | وضعیت |
 | --- | --- |
-| نسخه پایدار فعلی | [Rust v1.0.1](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1) |
+| نسخه پایدار فعلی | [Rust v1.0.2](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.2) |
 | معماری | AMD64 و ARM64 |
 | حداقل ABI کتابخانه سیستم | glibc 2.28 |
 | سیستم‌های آزموده‌شده برای نصب | Ubuntu 20.04 و Ubuntu 26.04 روی AMD64؛ Ubuntu 20.04 روی ARM64 با QEMU |
@@ -237,7 +254,7 @@ curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/ma
 
 نیازی به نصب دستی Rust یا ارتقای glibc در سیستم سازگار نیست. سازگاری همه توزیع‌های لینوکس صرفاً با نسخه glibc تضمین نمی‌شود. بروزرسانی واقعی v1.0.0 به v1.0.1 در محیط ایزوله AMD64 بررسی شده است؛ آزمون روی سخت‌افزار واقعی ARM64، مهاجرت سرویس‌های فعال systemd و پذیرش عملی سه نود هنوز تأیید نشده‌اند.
 
-[فهرست راهنماهای فارسی](docs/fa/README.md) · [مستندات انگلیسی](docs/en/README.md) · [فایل‌های رسمی انتشار](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.1)
+[فهرست راهنماهای فارسی](docs/fa/README.md) · [مستندات انگلیسی](docs/en/README.md) · [فایل‌های رسمی انتشار](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.2)
 
 برای نصب از دستور رسمی شاخه main استفاده کنید؛ فایل install.sh پیوست Release نسخه اولیه نصاب است. آرشیوهای باینری امضاشده منتشر می‌شوند و سورس خصوصی، کلیدهای امضا و اطلاعات محرمانه در آنها قرار ندارند.
 
