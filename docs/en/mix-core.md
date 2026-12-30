@@ -2,7 +2,7 @@
 
 [BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/mix-core.md)
 
-> Rust 1.0.0 documentation · current stable release
+> Rust v1.0.2 · User guide
 
 Mix Core is a PRO Reverse option for managing multiple supported carriers under one logical tunnel.
 

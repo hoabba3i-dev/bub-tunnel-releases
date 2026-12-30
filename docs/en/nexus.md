@@ -2,7 +2,7 @@
 
 [BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/nexus.md)
 
-> Rust 1.0.0 documentation · current stable release
+> Rust v1.0.2 · User guide
 
 Nexus is a PRO Reverse transport with adaptive multipath and connection recovery features.
 

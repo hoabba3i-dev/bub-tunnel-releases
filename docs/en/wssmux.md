@@ -2,7 +2,7 @@
 
 [BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/wssmux.md)
 
-> Rust 1.0.0 documentation · current stable release
+> Rust v1.0.2 · User guide
 
 WSS Mux is a PRO transport available in Reverse and Direct. The CDN setting is separate from the tunnel direction.
 

@@ -2,7 +2,7 @@
 
 [BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/manager.md)
 
-> Rust 1.0.0 documentation · current stable release
+> Rust v1.0.2 · User guide
 
 ## Overview
 
@@ -21,3 +21,7 @@ The current creation profiles are **Low Latency (Recommended)**, Turbo, Stable a
 ## Everyday administration
 
 Check both endpoints when diagnosing a logical tunnel. Use service actions and scheduled restarts when appropriate. Back up the configuration before major changes and confirm the saved state after edits. Feature availability depends on the selected transport and license.
+
+## After a configuration change
+
+A successful save or local restart request confirms the local operation, not a verified end-to-end session. Check matching settings at the other endpoint and confirm application delivery. Retain both endpoint logs before making further changes if a problem occurs. See [troubleshooting](troubleshooting.md).

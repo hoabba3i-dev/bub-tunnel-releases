@@ -2,7 +2,7 @@
 
 [BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/monitoring.md)
 
-> Rust 1.0.0 documentation · current stable release
+> Rust v1.0.2 · User guide
 
 ## Endpoint visibility
 
@@ -20,3 +20,5 @@ Review the reported metrics for each endpoint separately:
 Check the time range, units, sample freshness and endpoint label. Missing samples should not be read as zero traffic or confirmed disconnection. A local status or diagnostic measurement is not the same as an end-to-end application availability check.
 
 See [Control Center](control-center.md) and [AI Core](ai-core.md).
+
+For evidence collection and common failure checks, see [troubleshooting](troubleshooting.md).

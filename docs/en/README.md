@@ -2,7 +2,7 @@
 
 [Repository home](../../README.md) · [فارسی](../fa/README.md)
 
-Current Rust 1.0.0 guides. Install or update using the [official installation guide](installation.md).
+Current stable release: [Rust v1.0.2](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.2). Start with [installation](installation.md) and [Manager](manager.md). For an existing installation, see [troubleshooting](troubleshooting.md).
 
 - [Installation & updates](installation.md)
 - [Manager](manager.md)
@@ -18,3 +18,5 @@ Current Rust 1.0.0 guides. Install or update using the [official installation gu
 - [AI Core & Smart Transport Finder](ai-core.md)
 - [Control Center](control-center.md)
 - [Advanced monitoring](monitoring.md)
+
+- [Troubleshooting & support](troubleshooting.md)

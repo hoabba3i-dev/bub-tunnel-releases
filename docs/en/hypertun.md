@@ -2,7 +2,7 @@
 
 [BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/hypertun.md)
 
-> Rust 1.0.0 documentation · current stable release
+> Rust v1.0.2 · User guide
 
 HyperTun is a dedicated PRO transport in the Reverse catalog with its own runtime and supported multipath capabilities.
 

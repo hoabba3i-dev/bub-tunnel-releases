@@ -2,7 +2,7 @@
 
 [صفحه اصلی پروژه](../../README.md) · [English](../en/README.md)
 
-راهنماهای نسخه پایدار Rust 1.0.0. برای نصب و بروزرسانی از [راهنمای رسمی نصب](installation.md) استفاده کنید.
+نسخه پایدار فعلی: [Rust v1.0.2](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.2). ابتدا [راهنمای نصب](installation.md) و سپس [Manager](manager.md) را مطالعه کنید. برای بررسی مشکلات نصب یا اتصال، به [راهنمای عیب‌یابی](troubleshooting.md) مراجعه کنید.
 
 - [نصب و بروزرسانی](installation.md)
 - [مدیریت با Manager](manager.md)
@@ -18,3 +18,5 @@
 - [راهنمای AI Core و Smart Transport Finder](ai-core.md)
 - [راهنمای Control Center](control-center.md)
 - [مانیتورینگ پیشرفته](monitoring.md)
+
+- [عیب‌یابی و پشتیبانی](troubleshooting.md)

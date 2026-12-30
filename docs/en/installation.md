@@ -2,7 +2,7 @@
 
 [BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/installation.md)
 
-> Rust 1.0.0 documentation · current stable release
+> Rust v1.0.2 · User guide
 
 ## Requirements
 
@@ -22,7 +22,7 @@ curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/ma
 
 The official main-branch installer selects the architecture, installs prerequisites, verifies signed release metadata and the archive, and invokes the authenticated Rust installation transaction. No separate Rust toolchain is required. After success it opens the Manager in an interactive terminal; otherwise run `bub` later.
 
-Run the same command for a recognized, authenticated Rust installation to install the latest Rust release. Same-version reinstall was tested; updates between two different public Rust versions have not yet been tested. Back up important settings before maintenance; service restarts can occur.
+Run the same command for a recognized, authenticated Rust installation to install the latest Rust release. Same-version reinstall and the v1.0.0-to-v1.0.1 update were verified in isolated environments. Both published v1.0.2 archives passed ReleaseAuth and hash verification; a complete end-to-end installation and version-changing update test for v1.0.2 is a separate acceptance check. Back up important settings before maintenance; service restarts can occur.
 
 ## Migration and recovery
 
@@ -31,4 +31,10 @@ Run the same command for a recognized, authenticated Rust installation to instal
 - Use the Manager's Uninstall action when removal is intended.
 - If installation stops, read the reported log path. Logs may be written to a private fallback directory if the standard log path is unsafe. Share only relevant errors with support; never share signing keys or credentials.
 
-The [stable release](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.0) contains signed archives. Prefer the current main-branch installer over the original install.sh snapshot attached to the release.
+The [stable release](https://github.com/hoabba3i-dev/bub-tunnel-releases/releases/tag/rust-v1.0.2) contains signed archives. Prefer the current main-branch installer over the original install.sh snapshot attached to the release.
+
+## Verify after installation
+
+- Run `bub --version` to confirm the installed version, then open `bub`.
+- Check the status of both endpoints and confirm application delivery independently. A successful local restart does not prove end-to-end connectivity.
+- Stop if signature or integrity verification fails. Keep the error and see [troubleshooting](troubleshooting.md); never bypass verification.

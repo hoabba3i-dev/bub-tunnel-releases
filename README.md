@@ -71,7 +71,7 @@ Diagnostic recommendations depend on the measurements and their confidence; inco
 - Release preparation, integrity and anti-patch gates passed (8/8 binaries); all three public assets matched their prepared SHA-256 hashes after publication.
 - No private product source or internal build reports are included in the release assets.
 
-Authenticated installation/update and live server acceptance for v1.0.2 have not yet been verified. Installation requires valid ReleaseAuth metadata in the release notes; the installer must not proceed without successful signature and archive verification.
+ReleaseAuth signature and archive hash verification passed for both published v1.0.2 archives. Full installation/update and long-duration live acceptance are separate checks. The installer requires successful signature and archive verification.
 
 ### v1.0.1 maintenance update (previous release)
 
@@ -79,7 +79,7 @@ Authenticated installation/update and live server acceptance for v1.0.2 have not
 - Telegram Bot: improved Offline, Recovered and Warning messages, transport labels and duration formatting.
 - Manager: updated the post-install relaunch and version-display behavior for Update and Manual Update.
 
-The 178 targeted source tests passed. The signed release also passed isolated fresh-install, reinstall and v1.0.0-to-v1.0.1 update checks. Live three-node acceptance and an interactive version-changing Manager update remain unverified. If an earlier v1.0.1 build is already installed, use the supported signed same-version reinstall to obtain the revised build; allow for service restarts.
+The 178 targeted source tests passed. The signed release also passed isolated fresh-install, reinstall and v1.0.0-to-v1.0.1 update checks. Live three-node acceptance and an interactive version-changing Manager update remain unverified. The revised v1.0.1 build was distributed through the signed reinstall mechanism at the time. For current installations, follow the current installation/update guide.
 
 ## AI Core — getting started
 
@@ -142,6 +142,7 @@ No manual Rust toolchain installation or glibc upgrade is required on a supporte
 | AI Core & Smart Transport Finder | [Guide](docs/en/ai-core.md) | [راهنمای AI Core و Smart Transport Finder](docs/fa/ai-core.md) |
 | Control Center | [Guide](docs/en/control-center.md) | [راهنمای Control Center](docs/fa/control-center.md) |
 | Advanced monitoring | [Guide](docs/en/monitoring.md) | [مانیتورینگ پیشرفته](docs/fa/monitoring.md) |
+| Troubleshooting & support | [Guide](docs/en/troubleshooting.md) | [عیب‌یابی و پشتیبانی](docs/fa/troubleshooting.md) |
 
 <a id="signed-downloads"></a>
 ## Downloads & release integrity
@@ -187,7 +188,7 @@ curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/ma
 - موفقیت گیت‌های آماده‌سازی، یکپارچگی و Anti-Patch برای هر ۸ باینری و تطبیق SHA-256 هر سه فایل عمومی پس از انتشار.
 - عدم انتشار سورس خصوصی محصول و گزارش‌های داخلی بیلد.
 
-نصب و بروزرسانی احرازشده و پذیرش عملی روی سرورها برای نسخه 1.0.2 هنوز تأیید نشده‌اند. نصب نیازمند اطلاعات امضاشده معتبر ReleaseAuth در توضیحات انتشار و موفقیت بررسی امضا و آرشیو است.
+امضای ReleaseAuth و هش هر دو آرشیو عمومی نسخه 1.0.2 تأیید شده‌اند. آزمون کامل نصب، بروزرسانی و پذیرش عملی بلندمدت بررسی‌های جداگانه هستند. نصاب به اعتبارسنجی موفق امضا و آرشیو نیاز دارد.
 
 ## اصلاحات نسخه قبلی 1.0.1
 
@@ -195,7 +196,7 @@ curl -fsSL https://raw.githubusercontent.com/hoabba3i-dev/bub-tunnel-releases/ma
 - ربات تلگرام: نمایش خواناتر هشدارهای Offline، Recovered و Warning، نام ترنسپورت و مدت قطعی.
 - Manager: اصلاح اجرای مجدد Manager و نمایش نسخه پس از نصب موفق در مسیرهای Update و Manual Update.
 
-هر ۱۷۸ آزمون هدفمند سورس موفق بوده‌اند. نصب جدید، نصب مجدد و بروزرسانی امضاشده از 1.0.0 به 1.0.1 نیز در محیط ایزوله تأیید شده‌اند. پذیرش عملی سه نود و بروزرسانی تعاملی Manager بین دو نسخه هنوز تأیید نشده‌اند. اگر ساخت قبلی 1.0.1 را نصب کرده‌اید، برای دریافت ساخت اصلاح‌شده از مسیر رسمی نصب مجدد امضاشده همان نسخه استفاده کنید؛ ممکن است سرویس‌ها مجدداً راه‌اندازی شوند.
+هر ۱۷۸ آزمون هدفمند سورس موفق بوده‌اند. نصب جدید، نصب مجدد و بروزرسانی امضاشده از 1.0.0 به 1.0.1 نیز در محیط ایزوله تأیید شده‌اند. پذیرش عملی سه نود و بروزرسانی تعاملی Manager بین دو نسخه هنوز تأیید نشده‌اند. ساخت اصلاح‌شده 1.0.1 در زمان انتشار از مسیر رسمی نصب مجدد امضاشده ارائه شد. برای نصب‌های فعلی، راهنمای نصب و بروزرسانی نسخه جاری را دنبال کنید.
 
 ## قابلیت‌ها
 

@@ -2,7 +2,7 @@
 
 [BUB Tunnel](../../README.md) · [Documentation](README.md) · [فارسی](../fa/ai-core.md)
 
-> Rust v1.0.1 · Setup and operating guide
+> Rust v1.0.2 · Setup and operating guide
 
 ## 1. Pair the nodes first
 
@@ -61,3 +61,7 @@ If the second peer is unavailable or returns a deadline error, verify its connec
 A reported two-peer v1.0.1 acceptance run completed 13 selected carriers × 4 rounds on each peer (104/104 rounds), and Live Test reported PASS on both existing TLS Mux routes (48/48 stability echoes). These results describe that measured run; not every catalog carrier, native raw-IP path, environment or recovery mode was tested. Interactive Manager update acceptance and native ARM64 hardware acceptance remain separate checks.
 
 Diagnostic access does not replace a valid license for a PRO production transport. Use only systems and test targets you are authorized to administer.
+
+## When recommendations disagree with production measurements
+
+Check the peer, transport, measurement scope, timestamp and confidence first. Keep incomplete measurements separate from validated results. Compare equivalent workloads and review the current tunnel's actual health before approving changes. See [troubleshooting](troubleshooting.md).
